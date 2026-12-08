@@ -1,0 +1,3101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>اختبار إلينوي للقدرات النفس لغوية (ITPA) — منصة بصيرة</title>
+  <style>
+    :root {
+      --bg-page: #f6f8fa;
+      --bg-card: #ffffff;
+      --bg-intro-start: #eef5f8;
+      --bg-intro-end: #f8fafc;
+      --border-soft: #cbd5e1;
+      --border-card: #dbe4ed;
+      --text-heading: #1e293b;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --accent-petrol: #1d637a;
+      --accent-petrol-dark: #154b5d;
+      --accent-petrol-soft: #e6f2f6;
+      --accent-royal: #2563eb;
+      --accent-royal-soft: #eff6ff;
+      --accent-teal: #0f766e;
+      --accent-teal-soft: #ecfdf5;
+      --accent-rose: #be123c;
+      --accent-rose-soft: #fff1f2;
+      --accent-amber: #b45309;
+      --accent-amber-soft: #fffbeb;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.07);
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, "Arabic Typesetting", "Geeza Pro", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      line-height: 1.8;
+      font-size: 15px;
+      overflow-x: hidden;
+    }
+
+    /* Slim Mobile-Friendly Sticky Header (44px) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 44px;
+      background: rgba(238, 245, 248, 0.96);
+      border-bottom: 1px solid var(--border-soft);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+    }
+    .topbar-inner {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .topbar-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-heading);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-petrol);
+      flex-shrink: 0;
+    }
+    .topbar-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .badge-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      color: var(--accent-petrol-dark);
+    }
+
+    /* Main Container */
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 12px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Navigation Tabs (2-Row Grid on Mobile, 4-Col on Desktop) */
+    .nav-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .quick-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .quick-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .tabs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    @media (max-width: 820px) {
+      .tabs-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .tab-btn {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 7px;
+      border-radius: 10px;
+      border: 1px solid var(--border-card);
+      background: #f8fafc;
+      color: var(--text-body);
+      text-align: center;
+      line-height: 1.4;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      background: var(--accent-petrol-soft);
+      color: var(--text-heading);
+    }
+    .tab-btn.active {
+      background: var(--accent-petrol);
+      border-color: var(--accent-petrol);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: #f8fafc;
+      color: var(--text-heading);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s, transform 0.06s;
+    }
+    .btn:hover {
+      background: #edf2f7;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn-petrol {
+      background: var(--accent-petrol);
+      border-color: var(--accent-petrol);
+      color: #ffffff;
+    }
+    .btn-petrol:hover {
+      background: var(--accent-petrol-dark);
+    }
+    .btn-royal {
+      background: var(--accent-royal);
+      border-color: var(--accent-royal);
+      color: #ffffff;
+    }
+    .btn-royal:hover {
+      background: #1d4ed8;
+    }
+    .btn-soft-rose {
+      background: var(--accent-rose-soft);
+      border-color: #fecdd3;
+      color: var(--accent-rose);
+    }
+
+    /* Calm Eye-Friendly Introduction Card */
+    .intro-card {
+      background: linear-gradient(135deg, var(--bg-intro-start) 0%, var(--bg-intro-end) 100%);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .intro-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+      min-width: 260px;
+    }
+    .logo-box {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+    }
+    .intro-head h1 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-heading);
+      line-height: 1.45;
+      margin-bottom: 5px;
+    }
+    .designer-tag {
+      display: inline-block;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      color: var(--accent-petrol-dark);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 8px;
+    }
+    .narrative-content {
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .prose-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .prose-card h2 {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--accent-petrol-dark);
+      margin-bottom: 6px;
+    }
+    .prose-card p {
+      font-size: 14.5px;
+      color: var(--text-body);
+      text-align: justify;
+      line-height: 1.85;
+    }
+    .dims-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 11px;
+    }
+    .dim-box {
+      background: #ffffff;
+      border: 1px solid var(--border-card);
+      border-right: 4px solid var(--accent-petrol);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+    .dim-box h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-heading);
+      margin-bottom: 4px;
+    }
+    .dim-box p {
+      font-size: 13.8px;
+      color: var(--text-body);
+      line-height: 1.75;
+    }
+    .subtests-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 7px 16px;
+      margin-top: 8px;
+      font-size: 13.8px;
+    }
+    .subtests-summary-grid div {
+      padding: 4px 0;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+    .subtests-summary-grid strong {
+      color: var(--accent-petrol-dark);
+    }
+
+    /* Generic Section Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 11px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #eef2f6;
+    }
+    .card-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text-heading);
+    }
+    .card-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Form Grid */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 4px;
+    }
+    .input, .select, .textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-heading);
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 8px 11px;
+      outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      background: #ffffff;
+      border-color: var(--accent-petrol);
+    }
+    .age-strip {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      background: #1e3a4c;
+      color: #ffffff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .age-strip .age-num {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #a5f3fc;
+    }
+    .age-rule-tag {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    /* KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 11px;
+      margin-bottom: 14px;
+    }
+    .kpi-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-card);
+      background: #f8fafc;
+    }
+    .kpi-box .k-lbl {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .kpi-box .k-val {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text-heading);
+      margin: 2px 0;
+    }
+    .kpi-box .k-sub {
+      font-size: 12.5px;
+      color: var(--text-body);
+    }
+
+    /* Subtest Switcher & Workspace */
+    .sub-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .sub-tab-btn {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      color: var(--text-body);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sub-tab-btn.active {
+      background: #1e3a4c;
+      border-color: #1e3a4c;
+      color: #ffffff;
+    }
+    .sub-tab-btn .raw-pill {
+      background: var(--accent-petrol-soft);
+      color: var(--accent-petrol-dark);
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+    .sub-tab-btn.active .raw-pill {
+      background: #38bdf8;
+      color: #0f172a;
+    }
+
+    .rules-two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .rule-panel {
+      background: #f8fafc;
+      border: 1px solid var(--border-card);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+    }
+    .rule-panel strong {
+      display: block;
+      color: var(--accent-petrol-dark);
+      margin-bottom: 2px;
+    }
+
+    .example-panel {
+      background: var(--accent-amber-soft);
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 10px 13px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+    }
+    .example-panel strong {
+      color: var(--accent-amber);
+    }
+
+    .clinical-alert {
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .clinical-alert.ceiling {
+      background: var(--accent-rose-soft);
+      border: 1px solid #fecdd3;
+      color: var(--accent-rose);
+    }
+    .clinical-alert.basal {
+      background: var(--accent-teal-soft);
+      border: 1px solid #a7f3d0;
+      color: var(--accent-teal);
+    }
+
+    /* Timer / Metronome Bar */
+    .timer-bar {
+      background: #1e3a4c;
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .timer-clock {
+      font-family: monospace;
+      font-size: 20px;
+      font-weight: 800;
+      color: #67e8f9;
+      direction: ltr;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      background: #38bdf8;
+      transition: width 0.25s linear;
+    }
+
+    /* Tables */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+    }
+    table.itpa-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    table.itpa-table th,
+    table.itpa-table td {
+      border: 1px solid #dce5ee;
+      padding: 8px 9px;
+      vertical-align: middle;
+    }
+    table.itpa-table thead th {
+      background: #1e3a4c;
+      color: #f8fafc;
+      font-weight: 800;
+      text-align: center;
+      white-space: nowrap;
+    }
+    table.itpa-table tbody tr:nth-child(even) {
+      background: #f9fbfd;
+    }
+    table.itpa-table tbody tr.is-correct {
+      background: #ecfdf5 !important;
+    }
+    table.itpa-table tbody tr.is-wrong {
+      background: #fff1f2 !important;
+    }
+    table.itpa-table tbody tr.start-banner td {
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 800;
+      text-align: right;
+    }
+    table.itpa-table tbody tr.sec-banner td {
+      background: #334155;
+      color: #f8fafc;
+      font-weight: 800;
+      text-align: right;
+    }
+
+    /* Scoring Controls */
+    .sc-btn {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      min-width: 35px;
+      height: 33px;
+      padding: 0 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      color: var(--text-body);
+      margin: 1px;
+      transition: all 0.12s;
+    }
+    .sc-btn.on-plus {
+      background: #0d9488;
+      border-color: #0d9488;
+      color: #ffffff;
+    }
+    .sc-btn.on-minus {
+      background: #e11d48;
+      border-color: #e11d48;
+      color: #ffffff;
+    }
+    .sc-btn.on-blue {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+    .sc-btn.key-hint {
+      border-color: #38bdf8;
+      background: #f0f9ff;
+      color: #0369a1;
+    }
+
+    .stepper-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 3px 6px;
+      border-radius: 9px;
+      border: 1px solid var(--border-soft);
+    }
+    .step-btn {
+      cursor: pointer;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--text-heading);
+    }
+    .step-val {
+      min-width: 26px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--accent-petrol-dark);
+    }
+
+    .me-chk-btn {
+      cursor: pointer;
+      width: 100%;
+      text-align: right;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 9px;
+      margin-bottom: 4px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: var(--text-body);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .me-chk-btn.checked {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    /* Report Elements */
+    .norm-inp {
+      width: 48px;
+      text-align: center;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 3px;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      color: var(--text-heading);
+    }
+    .tag-strength {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #d1fae5;
+      color: #065f46;
+      font-weight: 800;
+      font-size: 12px;
+    }
+    .tag-weakness {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #ffe4e6;
+      color: #9f1239;
+      font-weight: 800;
+      font-size: 12px;
+    }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 13px;
+      margin-bottom: 14px;
+    }
+    .chart-panel {
+      background: #f8fafc;
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 13px;
+    }
+    .chart-panel h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-heading);
+      margin-bottom: 8px;
+    }
+
+    /* Toast & Modal */
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      background: #1e3a4c;
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      display: none;
+      align-items: center;
+      gap: 7px;
+    }
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(15, 23, 42, 0.48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 390px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border-card);
+      padding: 14px 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
+      }
+      body {
+        background: #ffffff !important;
+        font-size: 11px !important;
+        line-height: 1.5 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .container {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      .card, .intro-card, .chart-panel {
+        box-shadow: none !important;
+        border: 1px solid #94a3b8 !important;
+        break-inside: avoid;
+      }
+      .intro-card {
+        background: #eef5f8 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .norm-inp {
+        border: none !important;
+        background: transparent !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast no-print">
+    <span style="color:#67e8f9;">✔</span>
+    <span id="toast-text">تم الحفظ بنجاح</span>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="reset-modal" class="modal-overlay no-print">
+    <div class="modal-box">
+      <h3 style="font-size:16px;font-weight:800;color:#1e293b;margin-bottom:7px;">بدء حالة جديدة فارغة</h3>
+      <p style="font-size:13.5px;color:#475569;margin-bottom:15px;">سيؤدي هذا الإجراء إلى مسح بيانات الحالة الحالية والبدء في تقييم جديد فارغ. يمكنك في أي وقت استعادة النموذج التجريبي بضغطة زر.</p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="btn" id="btn-cancel-reset">إلغاء</button>
+        <button type="button" class="btn btn-petrol" id="btn-confirm-reset">تأكيد البدء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slim Mobile-Friendly Top Bar -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="topbar-title">
+        <span class="status-dot"></span>
+        <span>اختبار إلينوي للقدرات النفس لغوية (ITPA) — منصة بصيرة</span>
+      </div>
+      <div class="topbar-badges">
+        <span id="hdr-age" class="badge-pill">7س 4ش</span>
+        <span id="hdr-done" class="badge-pill">12/12</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Navigation & Quick Controls -->
+    <nav class="nav-card no-print" aria-label="التنقل الرئيسي">
+      <div class="quick-bar">
+        <div class="quick-group">
+          <button type="button" class="btn btn-petrol" id="btn-load-demo">📊 تحميل النموذج التجريبي</button>
+          <button type="button" class="btn btn-soft-rose" id="btn-open-reset">📝 بدء حالة جديدة فارغة</button>
+          <button type="button" class="btn" id="btn-export-json">💾 حفظ وتصدير</button>
+          <label class="btn" style="margin:0;">
+            📂 استيراد ملف
+            <input type="file" id="inp-import-json" accept=".json" style="display:none;" />
+          </label>
+        </div>
+        <button type="button" class="btn btn-royal" id="btn-print-a4">🖨️ طباعة التقرير A4</button>
+      </div>
+
+      <div class="tabs-grid" id="tabs-bar">
+        <button type="button" class="tab-btn active" data-tab="t1_overview">١. المقدمة والبيانات والبروفايل</button>
+        <button type="button" class="tab-btn" data-tab="t2_reception">٢. الاستقبال (AR / VR)</button>
+        <button type="button" class="tab-btn" data-tab="t3_association">٣. التداعي (AA / VA)</button>
+        <button type="button" class="tab-btn" data-tab="t4_expression">٤. التعبير (VE / ME)</button>
+        <button type="button" class="tab-btn" data-tab="t5_closure">٥. الإغلاق (GC / VC)</button>
+        <button type="button" class="tab-btn" data-tab="t6_memory">٦. الذاكرة المتتالية (AM / VM)</button>
+        <button type="button" class="tab-btn" data-tab="t7_supp">٧. الإضافية (AC / SB)</button>
+        <button type="button" class="tab-btn" data-tab="t8_report">٨. التقرير الشامل والرسومات</button>
+      </div>
+    </nav>
+
+    <!-- TAB 1: ELOQUENT FUSHA INTRODUCTION + CASE DATA + QUICK OVERVIEW -->
+    <section id="view-t1_overview" class="view-section">
+      <!-- Narrative Introduction Card -->
+      <article class="intro-card">
+        <div class="intro-head">
+          <div class="brand-row">
+            <div class="logo-box">
+              <svg viewBox="0 0 240 240" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شعار منصة بصيرة">
+                <defs>
+                  <radialGradient id="bsrGrad" cx="50%" cy="45%" r="55%">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="100%" stop-color="#e0f2fe" />
+                  </radialGradient>
+                </defs>
+                <circle cx="120" cy="120" r="116" fill="#1d4ed8" />
+                <circle cx="120" cy="120" r="110" fill="#f59e0b" />
+                <circle cx="120" cy="120" r="104" fill="url(#bsrGrad)" />
+                <path d="M64,62 A18,18 0 0,1 94,48 L80,66 Z" fill="#facc15" stroke="#d97706" stroke-width="1.5" />
+                <line x1="56" y1="42" x2="66" y2="50" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="74" y1="32" x2="78" y2="43" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="90" y1="32" x2="88" y2="43" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
+                <path d="M136,70 C124,70 119,60 122,51 C119,43 126,35 135,35 C140,30 152,30 157,36 C166,35 174,42 173,51 C177,59 170,70 160,70 Z" fill="#ffffff" stroke="#1d4ed8" stroke-width="3" />
+                <path d="M147,36 L147,68 M134,46 C140,44 142,50 138,55 M154,46 C160,44 162,50 158,55" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" />
+                <circle cx="102" cy="74" r="8.5" fill="#1d4ed8" />
+                <path d="M76,72 Q92,80 102,82 Q115,79 130,66 Q118,86 111,92 L113,108 Q102,103 91,108 L94,92 Q84,84 76,72 Z" fill="#1d4ed8" />
+                <text x="142" y="103" text-anchor="middle" font-size="16" font-weight="800" fill="#1e3a8a">منصة</text>
+                <text x="120" y="138" text-anchor="middle" font-size="42" font-weight="800" fill="#1d4ed8">بصيرة</text>
+                <rect x="26" y="148" width="188" height="22" rx="11" fill="#0f2952" stroke="#facc15" stroke-width="2" />
+                <text x="120" y="163" text-anchor="middle" font-size="9.2" font-weight="800" fill="#ffffff">للمقاييس النفسية والتربوية الإلكترونية</text>
+                <text x="120" y="183" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1e3a8a">سهولة في التقييم .. دقة في التنظيم</text>
+                <polygon points="120,189 122,194 127,194 123,197 124,202 120,199 116,202 117,197 113,194 118,194" fill="#facc15" stroke="#d97706" stroke-width="0.8" />
+                <path d="M104,204 Q112,201 120,205 Q128,201 136,204 L134,213 Q126,210 120,214 Q114,210 106,213 Z" fill="#2563eb" />
+              </svg>
+            </div>
+            <div>
+              <h1>اختبار إلينوي للقدرات النفس لغوية (ITPA) — المرجع الإلكتروني الشامل</h1>
+              <div class="designer-tag">مصمم التطبيق: أخصائي التخاطب عمرو الجمل (A-M-R -ELGAMAL)</div>
+            </div>
+          </div>
+          <button type="button" class="btn no-print" id="btn-toggle-intro">طيّ المقدمة التعريفية ▲</button>
+        </div>
+
+        <div id="intro-narrative-body" class="narrative-content">
+          <div class="prose-card">
+            <h2>أولاً: التعريف العلمي بالاختبار وأهميته التشخيصية</h2>
+            <p>
+              يُعدُّ <strong>اختبار إلينوي للقدرات النفس لغوية (Illinois Test of Psycholinguistic Abilities - ITPA)</strong> أداةً تشخيصيةً إكلينيكيةً رفيعةَ المستوى في مجالات التخاطب وصعوبات التعلُّم وعلم النفس اللغوي. وعلى خلاف اختبارات الذكاء التقليدية التي تختزل قدرات الطفل في رقمٍ كليٍّ واحد، ينفرد هذا المقياس بتتبُّع <strong>مسار المعالجة الذهنية للمعلومة خطوةً بخطوة</strong> داخل عقل الطفل؛ منذ لحظة استقبالها عبر السمع أو البصر، مروراً بربطها وتفسيرها في الذاكرة، وصولاً إلى التعبير عنها بالكلام المنطوق أو بالإيماءة الحركية. وبذلك يرسم الأخصائي خريطةً نفس لغويةً دقيقةً تُبرز مواطن القوة التي يُبنى عليها التأهيل، ومواطن الضعف التي تستدعي تدخلاً علاجياً فردياً موجَّهاً.
+            </p>
+          </div>
+
+          <div class="dims-grid">
+            <div class="dim-box">
+              <h3>١. بُعد قنوات الاتصال (Channels)</h3>
+              <p>
+                يُقارن المقياس بين كفاءة الطفل في معالجة المعلومات عبر مسارين رئيسيين: <strong>القناة السمعية الصوتية</strong> (استقبال الأصوات والكلمات والرد عليها لفظياً)، و<strong>القناة البصرية الحركية</strong> (استقبال الصور والأشكال والرد عليها بالإشارة أو التعبير اليدوي الإيمائي).
+              </p>
+            </div>
+            <div class="dim-box">
+              <h3>٢. بُعد العمليات النفس لغوية (Processes)</h3>
+              <p>
+                يتتبَّع الاختبار ثلاث عمليات متكاملة: <strong>الاستقبال</strong> (القدرة على فهم ما يُسمع أو يُرى)، ثم <strong>التداعي</strong> (القدرة على الربط المنطقي وإدراك التناظر والعلاقات بين المعاني والصور)، وأخيراً <strong>التعبير</strong> (القدرة على نقل الأفكار لفظياً أو حركياً).
+              </p>
+            </div>
+            <div class="dim-box">
+              <h3>٣. بُعد مستويات التنظيم (Levels)</h3>
+              <p>
+                يُميِّز الاختبار بين <strong>المستوى التمثيلي</strong> الذي يتطلب فهماً عميقاً ومعالجةً رمزيةً واعيةً للمعاني، وبين <strong>المستوى التلقائي</strong> الذي يقيس العادات اللغوية الآلية كالذاكرة المتتالية، وإكمال الصيغ النحوية، ومزج الأصوات.
+              </p>
+            </div>
+          </div>
+
+          <div class="prose-card">
+            <h2>ثانياً: البنية الشاملة للاختبارات الفرعية الاثني عشر</h2>
+            <p>
+              يتألف المقياس من <strong>عشرة اختبارات أساسية</strong> و<strong>اختبارين إضافيين</strong> تغطي جميع المهارات النفس لغوية للطفل، ويقوم هذا المرجع الإلكتروني بحساب العمر الزمني تلقائياً، وتحديد نقطة البداية والقاعدة والسقف والمؤقتات الزمنية لكل اختبار:
+            </p>
+            <div class="subtests-summary-grid">
+              <div><strong>١. الاستقبال السمعي (AR):</strong> فهم الأسئلة الشفهية والإجابة عنها بنعم أو لا (٥٠ فقرة).</div>
+              <div><strong>٢. الاستقبال البصري (VR):</strong> التعرُّف البصري على الصور المترابطة بعد عرضها لثلاث ثوانٍ (٤٠ فقرة).</div>
+              <div><strong>٣. التداعي السمعي (AA):</strong> إكمال الجمل ذات التناظر اللفظي والعلاقات المنطقية (٤٢ فقرة).</div>
+              <div><strong>٤. التداعي البصري (VA):</strong> إدراك العلاقات والتناظر بين الصور والرموز البصرية (٤٢ فقرة).</div>
+              <div><strong>٥. التعبير اللغوي (VE):</strong> وصف أربع أدوات مألوفة (الكرة، المكعب، الظرف، الزرار) وفق ١٠ معايير.</div>
+              <div><strong>٦. التعبير اليدوي (ME):</strong> تمثيل وظيفة ١٥ أداة عن طريق الإيماءات الحركية الدقيقة.</div>
+              <div><strong>٧. الإغلاق اللغوي (GC):</strong> إكمال الصيغ النحوية والصرفية في جمل مصورة ناقصة (٣٢ فقرة).</div>
+              <div><strong>٨. الإغلاق البصري (VC):</strong> اكتشاف الأشكال المخبأة في أربع شرائح خلال ٣٠ ثانية لكل شريحة.</div>
+              <div><strong>٩. الذاكرة السمعية المتتالية (AM):</strong> إعادة سلاسل الأرقام المسموعة بنفس الترتيب بفاصل ثانيتين (٢٨ فقرة).</div>
+              <div><strong>١٠. الذاكرة البصرية المتتالية (VM):</strong> استرجاع ترتيب بطاقات الرموز البصرية بعد عرضها لخمس ثوانٍ (٢٠ فقرة).</div>
+              <div><strong>١١. الإغلاق السمعي (AC - إضافي):</strong> التعرُّف على الكلمات المنطوقة التي حُذفت بعض أصواتها (٣٠ فقرة).</div>
+              <div><strong>١٢. مزج الأصوات (SB - إضافي):</strong> دمج الأصوات المنفصلة لتكوين كلمات ذات معنى أو مقاطع صوتية (٣٠ فقرة).</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Case Metadata & Chronological Age Calculator -->
+      <div class="card" style="margin-top:14px;">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">بيانات الحالة وحاسبة السن الزمني التلقائية</h2>
+            <p class="card-sub">تُضبط نقطة البداية والقاعدة والسقف تلقائياً حسب العمر الزمني، مع الحفاظ التام على خصوصية الحالة دون تدوين أسماء شخصية.</p>
+          </div>
+          <span class="badge-pill">حفظ تلقائي نشط</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="inp-code">صفة / كود الحالة (بدون أسماء أشخاص)</label>
+            <input type="text" id="inp-code" class="input" placeholder="مثال: حالة تجريبية (نموذج استرشادي)" />
+          </div>
+          <div class="field">
+            <label for="inp-dob">تاريخ الميلاد</label>
+            <input type="date" id="inp-dob" class="input" />
+          </div>
+          <div class="field">
+            <label for="inp-dot">تاريخ إجراء التقييم</label>
+            <input type="date" id="inp-dot" class="input" />
+          </div>
+          <div class="field">
+            <label for="inp-referral">مصدر الإحالة</label>
+            <input type="text" id="inp-referral" class="input" placeholder="عيادة التخاطب وتنمية المهارات اللغوية" />
+          </div>
+          <div class="field">
+            <label for="inp-examiner">القائم بالتقييم</label>
+            <input type="text" id="inp-examiner" class="input" placeholder="أخصائي التخاطب والتربية الخاصة" />
+          </div>
+          <div class="field">
+            <label for="inp-bracket">الفئة العمرية البديلة (عند عدم إدخال الميلاد)</label>
+            <select id="inp-bracket" class="select">
+              <option value="over6">أكبر من ٦ سنوات (≥ ٦ سنوات)</option>
+              <option value="under6">من ٤ إلى ٦ سنوات (&lt; ٦ سنوات)</option>
+              <option value="under4">أقل من ٤ سنوات</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="age-strip">
+          <div>
+            <div style="font-size:12px;color:#cbd5e1;">السن الزمني المحسوب بدقة</div>
+            <div id="box-age-text" class="age-num">— سنة ، — شهر ، — يوم</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span id="box-age-rule" class="age-rule-tag">أكبر من ٦ سنوات (≥ ٦ سنوات)</span>
+            <button type="button" class="btn btn-royal" data-goto-tab="t2_reception">الانتقال إلى الاختبارات ←</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick KPI Summary & Subtest Launchers -->
+      <div class="card" style="margin-top:14px;">
+        <div class="card-head">
+          <h3 class="card-title" style="font-size:15.5px;">ملخص البروفايل العام والوصول السريع للاختبارات الفرعية</h3>
+          <button type="button" class="btn btn-petrol" data-goto-tab="t8_report">عرض التقرير الشامل والرسومات ←</button>
+        </div>
+        <div id="overview-kpis" class="kpi-grid"></div>
+        <div id="overview-launchers" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:9px;"></div>
+      </div>
+    </section>
+
+    <!-- TABS 2 TO 7: SUBTESTS WORKSPACE -->
+    <section id="view-subtests" class="view-section hidden">
+      <div id="subtest-pills-bar" class="sub-switcher"></div>
+      <div id="subtest-workspace"></div>
+    </section>
+
+    <!-- TAB 8: COMPREHENSIVE CLINICAL REPORT, TABLES, 4 SVG CHARTS & IEP -->
+    <section id="view-t8_report" class="view-section hidden">
+      <div class="card">
+        <div class="card-head" style="border-bottom:2px solid #1e3a4c;">
+          <div>
+            <div style="font-size:12px;font-weight:800;color:var(--accent-petrol);">التقرير الإكلينيكي المعتمد — منصة بصيرة للمقاييس النفسية والتربوية الإلكترونية</div>
+            <h2 class="card-title" style="font-size:18.5px;">نتائج اختبار إلينوي للقدرات النفس لغوية (ITPA)</h2>
+          </div>
+          <div class="designer-tag">مصمم التطبيق: أخصائي التخاطب عمرو الجمل (A-M-R -ELGAMAL)</div>
+        </div>
+
+        <!-- Case Info Summary -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:9px;background:#f8fafc;padding:12px;border-radius:12px;border:1px solid var(--border-card);margin-bottom:14px;font-size:13.5px;">
+          <div><span style="color:var(--text-muted);display:block;font-size:11.5px;">صفة / كود الحالة:</span><strong id="rep-code">—</strong></div>
+          <div><span style="color:var(--text-muted);display:block;font-size:11.5px;">تاريخ الميلاد:</span><strong id="rep-dob">—</strong></div>
+          <div><span style="color:var(--text-muted);display:block;font-size:11.5px;">تاريخ التقييم:</span><strong id="rep-dot">—</strong></div>
+          <div><span style="color:var(--text-muted);display:block;font-size:11.5px;">السن الزمني:</span><strong id="rep-age" style="color:var(--accent-petrol-dark);">—</strong></div>
+          <div><span style="color:var(--text-muted);display:block;font-size:11.5px;">مصدر الإحالة:</span><strong id="rep-referral">—</strong></div>
+          <div><span style="color:var(--text-muted);display:block;font-size:11.5px;">القائم بالتقييم:</span><strong id="rep-examiner">—</strong></div>
+        </div>
+
+        <!-- Report KPIs -->
+        <div id="report-kpis" class="kpi-grid"></div>
+
+        <!-- Table 1: Master 12-Subtest Table -->
+        <div style="margin-bottom:16px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;">
+            <h3 class="card-title" style="font-size:15.5px;">أولاً: الجدول الرئيسي الشامل للاختبارات الفرعية الاثني عشر</h3>
+            <span class="badge-pill">متوسط الدرجات القياسية (Mean SS): <strong id="rep-mean-ss">—</strong></span>
+          </div>
+          <div class="table-scroll">
+            <table class="itpa-table" style="min-width:720px;">
+              <thead>
+                <tr>
+                  <th style="text-align:right;width:27%;">اسم الاختبار الفرعي والرمز</th>
+                  <th style="width:9%;">الدرجة<br>الخام</th>
+                  <th style="width:17%;">العمر النفس لغوي<br><span style="font-size:11px;font-weight:400;">(سنة - شهر)</span></th>
+                  <th style="width:11%;">الدرجة القياسية<br><span style="font-size:11px;font-weight:400;">(م=٣٦، ع=٦)</span></th>
+                  <th style="width:9%;">متوسط<br>الدرجات</th>
+                  <th style="width:8%;">الفرق<br>(+/-)</th>
+                  <th style="width:10%;">نقاط القوة<br>والضعف</th>
+                  <th style="width:9%;">مستوى<br>الدلالة</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-master"></tbody>
+            </table>
+          </div>
+          <p style="font-size:12px;color:var(--text-muted);margin-top:5px;">* الدرجة القياسية المتوسطة = ٣٦ (بانحراف معياري ±٦). الفرق عن متوسط الحالة بمقدار (±٦) فأكثر يمثل نقطة قوة أو ضعف ذات دلالة إكلينيكية.</p>
+        </div>
+
+        <!-- Chart 1: Psycholinguistic Profile -->
+        <div class="chart-panel" style="margin-bottom:14px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+            <h3>ثانياً: الرسم البياني للبروفايل النفس لغوي العام (Psycholinguistic Profile)</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:12px;font-weight:700;">
+              <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#1d637a;"></span> الدرجة القياسية</span>
+              <span><span style="display:inline-block;width:14px;height:2px;background:#0f766e;vertical-align:middle;"></span> المتوسط المعياري (٣٦)</span>
+              <span><span style="display:inline-block;width:14px;height:0;border-top:2px dashed #b45309;vertical-align:middle;"></span> متوسط الحالة (<span id="rep-legend-mean">—</span>)</span>
+            </div>
+          </div>
+          <div id="chart-profile" style="width:100%;overflow-x:auto;"></div>
+        </div>
+
+        <!-- Charts 2 & 3 -->
+        <div class="charts-grid">
+          <div class="chart-panel">
+            <h3>ثالثاً: مقارنة قنوات الاتصال والعمليات النفس لغوية</h3>
+            <div id="chart-channels"></div>
+          </div>
+          <div class="chart-panel">
+            <h3>رابعاً: مخطط الانحراف عن المتوسط الذاتي (±٦ دلالة إكلينيكية)</h3>
+            <div id="chart-deviation"></div>
+          </div>
+        </div>
+
+        <!-- Chart 4: Osgood-Kirk Psycholinguistic Model Flow Diagram -->
+        <div class="chart-panel" style="margin-bottom:14px;">
+          <h3>خامساً: المخطط التدفقي لنموذج أوسجود - كيرك للعمليات النفس لغوية</h3>
+          <div id="chart-model-flow" style="width:100%;overflow-x:auto;"></div>
+        </div>
+
+        <!-- Tables 2 & 3: Channels & Processes -->
+        <div class="charts-grid">
+          <div class="table-scroll">
+            <table class="itpa-table">
+              <thead>
+                <tr>
+                  <th style="text-align:right;width:54%;">قنوات الاتصال</th>
+                  <th style="width:28%;">العمر النفس لغوي</th>
+                  <th style="width:18%;">الدرجة القياسية</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-channels"></tbody>
+            </table>
+          </div>
+          <div class="table-scroll">
+            <table class="itpa-table">
+              <thead>
+                <tr>
+                  <th style="text-align:right;width:54%;">العمليات ومستويات التنظيم</th>
+                  <th style="width:28%;">العمر النفس لغوي</th>
+                  <th style="width:18%;">الدرجة القياسية</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-processes"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Dynamic Clinical Interpretation & IEP -->
+        <div id="rep-clinical-narrative" class="prose-card" style="background:#eef5f8;border-color:var(--border-soft);margin-bottom:14px;"></div>
+
+        <!-- Specialist Observations -->
+        <div style="margin-bottom:14px;">
+          <label for="inp-notes" style="display:block;font-size:14px;font-weight:800;color:var(--text-heading);margin-bottom:5px;">سابعاً: ملاحظات الأخصائي وتوصيات المتابعة</label>
+          <textarea id="inp-notes" class="textarea" rows="3" placeholder="دوّن ملاحظات الأداء السلوكي والانتباه وتوصيات الجلسات..."></textarea>
+        </div>
+
+        <!-- Official Signature -->
+        <div style="padding-top:12px;border-top:1px solid var(--border-soft);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:13px;">
+          <span><strong>توقيع القائم بالتقييم:</strong> __________________________</span>
+          <strong style="color:var(--text-heading);">مصمم التطبيق: أخصائي التخاطب عمرو الجمل (A-M-R -ELGAMAL)</strong>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer no-print">
+    <div class="footer-inner">
+      <span>اختبار إلينوي للقدرات النفس لغوية (ITPA) — منصة بصيرة للمقاييس النفسية والتربوية الإلكترونية</span>
+      <strong style="color:var(--text-heading);">مصمم التطبيق: أخصائي التخاطب عمرو الجمل (A-M-R -ELGAMAL)</strong>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==================== 1. COMPLETE 12 SUBTESTS DATA ====================
+      const SUBTESTS = [
+        {
+          id: 'AR', num: 1, code: 'AR', tab: 't2_reception',
+          nameAr: 'الاستقبال السمعي', nameEn: 'Auditory Reception',
+          type: 'yesno', totalItems: 50,
+          basalRule: 'أقل من ٦ سنوات: لا توجد قاعدة | أكبر من ٦ سنوات: ٥ إجابات صحيحة متتالية.',
+          ceilingRule: '٣ إجابات غير صحيحة ضمن ٧ فقرات متتالية.',
+          startRule: 'أقل من ٦ سنوات: مثال ١ + فقرة ١ | أكبر من ٦ سنوات: مثال ٢ + فقرة ١١.',
+          scoringRule: 'الدرجة الخام = (آخر فقرة وصل لها الطفل) - (عدد الإجابات الخاطئة). الإجابة بنعم أو لا.',
+          examples: {
+            under6: [
+              { label: 'أ- الأولاد ممكن يلعبوا؟', ans: 'نعم' },
+              { label: 'ب- الكراسي ممكن تاكل؟', ans: 'لا' },
+              { label: 'س- الكراسي ما بتلعبش؟', ans: 'نعم' }
+            ],
+            over6: [
+              { label: 'أ- الطيارات بتطير؟', ans: 'نعم' },
+              { label: 'ب- الناس بتتجوز؟', ans: 'نعم' },
+              { label: 'ج- السكينة بتقطع؟', ans: 'نعم' }
+            ]
+          },
+          items: [
+            { n: 1, q: 'الكلب بياكل؟', a: 'نعم' }, { n: 2, q: 'العربية بتطير؟', a: 'لا' },
+            { n: 3, q: 'الفستان بيتكلم؟', a: 'لا' }, { n: 4, q: 'الشجرة بتطير؟', a: 'لا' },
+            { n: 5, q: 'الأولاد يعرفوا يشربوا؟', a: 'نعم' }, { n: 6, q: 'الأولاد ممكن يعيطوا؟', a: 'نعم' },
+            { n: 7, q: 'العجلة ممكن تاكل؟', a: 'لا' }, { n: 8, q: 'الأولاد ممكن يطلعوا الشجرة؟', a: 'نعم' },
+            { n: 9, q: 'القطة بتهوهو؟', a: 'لا' }, { n: 10, q: 'النحلة بتقرص؟', a: 'نعم' },
+            { n: 11, q: 'الناس بتتجوز؟', a: 'نعم' }, { n: 12, q: 'السكينة بتقطع؟', a: 'نعم' },
+            { n: 13, q: 'العصفور بيعرف يلون؟', a: 'لا' }, { n: 14, q: 'الأزهار بتتفتح؟', a: 'نعم' },
+            { n: 15, q: 'عقارب الساعة بتناوب؟', a: 'لا' }, { n: 16, q: 'الدبابيس بتضحك؟', a: 'لا' },
+            { n: 17, q: 'القلم بيكتب لوحده؟', a: 'لا' }, { n: 18, q: 'الطوب بيعوم على الميه؟', a: 'لا' },
+            { n: 19, q: 'السلحفاة بتمشي على مهلها؟', a: 'نعم' }, { n: 20, q: 'خشب الشجر بيتحرق؟', a: 'نعم' },
+            { n: 21, q: 'النافورة بترش ميه؟', a: 'نعم' }, { n: 22, q: 'الطيارات بتعوم في الميه؟', a: 'لا' },
+            { n: 23, q: 'الطيور اللي من غير أجنحة بتطير؟', a: 'لا' }, { n: 24, q: 'النار بتنطفى؟', a: 'نعم' },
+            { n: 25, q: 'الساحر بيسلي؟', a: 'نعم' }, { n: 26, q: 'البلياتشو بيتشقلب؟', a: 'نعم' },
+            { n: 27, q: 'الترمومتر بيقيس الحرارة؟', a: 'نعم' }, { n: 28, q: 'الحيوانات المفترسة بتعيش في المزرعة؟', a: 'لا' },
+            { n: 29, q: 'ورق الشجر بيهتز؟', a: 'نعم' }, { n: 30, q: 'الميه بتروي من العطش؟', a: 'نعم' },
+            { n: 31, q: 'النجارين بيوطوا؟', a: 'نعم' }, { n: 32, q: 'الكبريت بيولع؟', a: 'نعم' },
+            { n: 33, q: 'الأسد بيتزرع؟', a: 'لا' }, { n: 34, q: 'النبات بيكبر؟', a: 'نعم' },
+            { n: 35, q: 'أبو الهول بيجري كالحصان؟', a: 'لا' }, { n: 36, q: 'الطيور المهاجرة بتقطع مسافات طويلة؟', a: 'نعم' },
+            { n: 37, q: 'الموسيقيون الخرس بيتكلموا؟', a: 'لا' }, { n: 38, q: 'البوصلة السليمة بتلخبط في معرفة الاتجاهات؟', a: 'لا' },
+            { n: 39, q: 'صوت الحمام اسمه زئير؟', a: 'لا' }, { n: 40, q: 'دكتور الأسنان بيخرم؟', a: 'نعم' },
+            { n: 41, q: 'اللي بيلعبوا الكاراتيه بيطلعوا أصوات؟', a: 'نعم' }, { n: 42, q: 'الثعلب حيوان أليف؟', a: 'لا' },
+            { n: 43, q: 'دودة القز بتعمل خيوط؟', a: 'نعم' }, { n: 44, q: 'القاموس بيعرفنا المعاني؟', a: 'نعم' },
+            { n: 45, q: 'الإنسان بيعيش في جحر؟', a: 'لا' }, { n: 46, q: 'النمل بيزحف؟', a: 'نعم' },
+            { n: 47, q: 'الكلب بيحفر؟', a: 'نعم' }, { n: 48, q: 'المفتاح بيتنكر؟', a: 'لا' },
+            { n: 49, q: 'الميكروسكوب بيكبر؟', a: 'نعم' }, { n: 50, q: 'الكواكب الفلكية بتتصادم؟', a: 'لا' }
+          ]
+        },
+        {
+          id: 'VR', num: 2, code: 'VR', tab: 't2_reception',
+          nameAr: 'الاستقبال البصري', nameEn: 'Visual Reception',
+          type: 'choice4', totalItems: 40, timerSec: 3,
+          basalRule: 'أقل من ٦ سنوات: لا توجد قاعدة | أكبر من ٦ سنوات: ٥ إجابات صحيحة متتالية.',
+          ceilingRule: '٣ إجابات غير صحيحة ضمن ٧ فقرات متتالية.',
+          startRule: 'أقل من ٦ سنوات: مثال ١ + فقرة ١ | أكبر من ٦ سنوات: مثال ٢ + فقرة ١١.',
+          scoringRule: 'اعرض الصورة ٣ ثوانٍ ثم ٤ صور ("فين الصورة اللي ليها علاقة بالصورة الأولى؟" بالإشارة فقط). الاتجاه: ١ يمين الفاحص، ٢ ناحية الفاحص، ٣ يسار الفاحص، ٤ ناحية الطفل.',
+          examples: {
+            under6: [{ label: 'أ- كلب', ans: 'مفتاح (٤)' }, { label: 'ب- بنطلون - سالوبت', ans: 'مفتاح (٣)' }],
+            over6: [{ label: 'أ- وعاء قمامة', ans: 'مفتاح (٢)' }, { label: 'ب- بنت تجري', ans: 'مفتاح (٣)' }]
+          },
+          items: [
+            { n: 1, q: 'كرة', key: 3 }, { n: 2, q: 'حذاء', key: 4 }, { n: 3, q: 'فنجان', key: 3 }, { n: 4, q: 'ترابيزة', key: 2 },
+            { n: 5, q: 'تليفون', key: 2 }, { n: 6, q: 'كرسي', key: 1 }, { n: 7, q: 'مركب', key: 2 }, { n: 8, q: 'عروسة', key: 1 },
+            { n: 9, q: 'براية', key: 4 }, { n: 10, q: 'نحلة', key: 3 }, { n: 11, q: 'أم وطفلها', key: 4 }, { n: 12, q: 'ولد يبكي', key: 3 },
+            { n: 13, q: 'عربية', key: 2 }, { n: 14, q: 'أباجورة', key: 1 }, { n: 15, q: 'ساعة', key: 3 }, { n: 16, q: 'بنت تكنس الأرض', key: 3 },
+            { n: 17, q: 'سلك حلزوني', key: 2 }, { n: 18, q: 'فتاحة', key: 4 }, { n: 19, q: 'بنت تكتب', key: 4 }, { n: 20, q: 'بنت تفكر - سرحانة', key: 2 },
+            { n: 21, q: 'مقشة', key: 3 }, { n: 22, q: 'صندوق هدايا', key: 3 }, { n: 23, q: 'جرس', key: 2 }, { n: 24, q: 'بنت تاكل', key: 1 },
+            { n: 25, q: 'مضرب طعام', key: 1 }, { n: 26, q: 'صورة للرياح', key: 3 }, { n: 27, q: 'جاكت بأربع زراير', key: 2 }, { n: 28, q: 'مضرب', key: 1 },
+            { n: 29, q: 'مبيد حشري', key: 3 }, { n: 30, q: 'علامة قف', key: 4 }, { n: 31, q: 'رسم بياني', key: 4 }, { n: 32, q: 'ميزان', key: 4 },
+            { n: 33, q: 'مروحة', key: 2 }, { n: 34, q: 'صورة انعكاس الماء', key: 1 }, { n: 35, q: 'حذاء التزحلق', key: 3 }, { n: 36, q: 'درع', key: 4 },
+            { n: 37, q: 'شنيور كهربائي', key: 4 }, { n: 38, q: 'منظار طبي', key: 3 }, { n: 39, q: 'طبق دش', key: 2 }, { n: 40, q: 'رافعة', key: 4 }
+          ]
+        },
+        {
+          id: 'AA', num: 3, code: 'AA', tab: 't3_association',
+          nameAr: 'التداعي السمعي', nameEn: 'Auditory Association',
+          type: 'verbal', totalItems: 42,
+          basalRule: 'أقل من ٦ سنوات: لا توجد قاعدة | أكبر من ٦ سنوات: ٣ إجابات صحيحة متتالية.',
+          ceilingRule: '٣ إجابات غير صحيحة متتالية.',
+          startRule: 'أقل من ٦ سنوات: مثال ١ + فقرة ١ | أكبر من ٦ سنوات: مثال ٢ + فقرة ١١.',
+          scoringRule: 'اقرأ الجمل ذات التناظر غير المكتمل بوضوح وعلى الطفل إكمالها.',
+          examples: {
+            under6: [{ label: 'أ- بابا كبير والطفل ....', ans: 'صغير' }, { label: 'ب- الطفل صغير لكن بابا ....', ans: 'كبير' }],
+            over6: [{ label: 'أ- الحشيش أخضر والسكر ....', ans: 'أبيض' }]
+          },
+          items: [
+            { n: 1, q: 'القطة بتقول مياو مياو والكلب بيقول ....', a: 'هوهو / ينبح' },
+            { n: 2, q: 'العصفور بيطير في الجو والسمكة بتعوم في ....', a: 'الماء / البحر' },
+            { n: 3, q: 'العيش بناكله واللبن ....', a: 'بنشربه' },
+            { n: 4, q: 'إحنا بنقعد على الكرسي وبننام على ....', a: 'السرير' },
+            { n: 5, q: 'أنا آكل في طبق وأشرب في ....', a: 'الكوب' },
+            { n: 6, q: 'الولد مذكر والبنت ....', a: 'مؤنث / بنت' },
+            { n: 7, q: 'أنا ألبس العروسة وأشوط ....', a: 'الكرة' },
+            { n: 8, q: 'الدخان بيطلع لفوق والمطر بينزل ....', a: 'لتحت' },
+            { n: 9, q: 'وداني بسمع بيها وعيني ....', a: 'بشوف بيها / للنظر' },
+            { n: 10, q: 'في إشارة المرور لما نشوف النور الأحمر نقف ولما نشوف النور الأخضر ....', a: 'نمشي / نعدي' },
+            { n: 11, q: 'إحنا الصبح بنصحى وبالليل ....', a: 'بننام' },
+            { n: 12, q: 'أنا أقطع بالمنشار وأدق بالـ ....', a: 'الشاكوش' },
+            { n: 13, q: 'الولد بيجري والراجل العجوز ....', a: 'بيمشي' },
+            { n: 14, q: 'إيدي بمسك بيها ورجلي ....', a: 'بمشي بيها' },
+            { n: 15, q: 'المكعب مربع والكورة ....', a: 'مدورة' },
+            { n: 16, q: 'البالونة تخينة والقلم ....', a: 'رفيع' },
+            { n: 17, q: 'الحديد تقيل والريشة ....', a: 'خفيفة' },
+            { n: 18, q: 'النحل بيعيش في خلية والإنسان بيعيش في ....', a: 'بيت' },
+            { n: 19, q: 'الأرنب سريع والسلحفاة ....', a: 'بطيئة' },
+            { n: 20, q: 'صوت الانفجار عالي والوشوشة ....', a: 'منخفض / ناعم / هادي' },
+            { n: 21, q: 'الحرير ناعم والصوف ....', a: 'خشن' },
+            { n: 22, q: 'الراجل ممكن يكون ملك والست ممكن تكون ....', a: 'ملكة' },
+            { n: 23, q: 'الملح حادق والسكر ....', a: 'حلو' },
+            { n: 24, q: 'الجراب فيه مسدس والظرف فيه ....', a: 'جواب / ورقة / كارت' },
+            { n: 25, q: 'البحر كبير وحمام السباحة ....', a: 'صغير' },
+            { n: 26, q: 'السجن فيه مجرمين والمستشفى فيها ....', a: 'عيانين / مرضى' },
+            { n: 27, q: 'الأرنب ليه ذيل والقلم الرصاص له ....', a: 'أستيكة' },
+            { n: 28, q: 'المكاتب ليها أدراج والبنطلونات ليها ....', a: 'جيوب' },
+            { n: 29, q: 'القط حيوان أليف والأسد حيوان ....', a: 'مفترس / متوحش' },
+            { n: 30, q: 'الصباع فيه خاتم والودان فيها ....', a: 'حلق' },
+            { n: 31, q: 'أنا بحط الجبنة في العيش والفلوس في ....', a: 'المحفظة' },
+            { n: 32, q: 'الرقبة حواليها لياقة والوسط حواليه ....', a: 'حزام' },
+            { n: 33, q: 'الأشجار ليها قشرة من بره والناس ليها ....', a: 'جلد' },
+            { n: 34, q: 'الأشجار جواها سائل والحيوان جواه ....', a: 'دم' },
+            { n: 35, q: 'المتر مقسم إلى سنتيمترات والساعة مقسمة إلى ....', a: 'دقائق' },
+            { n: 36, q: 'البيوت يصممها مهندس والكتب يؤلفها ....', a: 'مؤلف / كاتب' },
+            { n: 37, q: 'الجبال عالية والوديان ....', a: 'منخفضة' },
+            { n: 38, q: 'السينما فيها ممرات بين الكراسي والمدن فيها ....', a: 'شوارع / أرصفة' },
+            { n: 39, q: 'الكلب له شعر والسمك له ....', a: 'قشر' },
+            { n: 40, q: 'الثلج صلب والميه ....', a: 'سائلة / بتجري' },
+            { n: 41, q: 'الجواب علشان يسافر محتاج لطابع بريد والإنسان علشان يسافر محتاج ....', a: 'جواز سفر' },
+            { n: 42, q: 'السنوات مقسمة إلى فصول والجنيهات مقسمة إلى ....', a: 'قروش / أنصاف جنيهات / أرباع جنيهات' }
+          ]
+        },
+        {
+          id: 'VA', num: 4, code: 'VA', tab: 't3_association',
+          nameAr: 'التداعي البصري', nameEn: 'Visual Association',
+          type: 'choice4', totalItems: 42,
+          basalRule: 'أقل من ٦ سنوات: لا توجد قاعدة | أكبر من ٦ سنوات: ٣ إجابات صحيحة متتالية.',
+          ceilingRule: '٣ إجابات غير صحيحة متتالية.',
+          startRule: 'أقل من ٦ سنوات: مثال ١ + فقرة ١ | أكبر من ٦ سنوات: مثال ٢ + فقرة ٢١.',
+          scoringRule: 'من (١-٢٠): أي صورة ترتبط بالصورة دي؟ | من (٢١-٤٢): إذا كانت (أ) مرتبطة بـ (ب) فين المرتبطة بـ (ج)؟',
+          examples: {
+            under6: [{ label: 'أ- كلب', ans: 'مفتاح (٤)' }, { label: 'ب- السرير', ans: 'مفتاح (٣)' }],
+            over6: [{ label: 'أ- مثال توضيحي ٢ (أ)', ans: 'مفتاح (١)' }, { label: 'ب- مثال توضيحي ٢ (ب)', ans: 'مفتاح (٢)' }]
+          },
+          items: [
+            { n: 1, q: 'رأس الراجل', key: 4 }, { n: 2, q: 'شراب', key: 2 }, { n: 3, q: 'طاسة طهي', key: 3 }, { n: 4, q: 'كرسي', key: 1 },
+            { n: 5, q: 'دبوس', key: 1 }, { n: 6, q: 'سيدة', key: 3 }, { n: 7, q: 'ترابيزة', key: 4 }, { n: 8, q: 'سجارة', key: 2 },
+            { n: 9, q: 'ترابيزة مكواة', key: 2 }, { n: 10, q: 'عصا كمان', key: 2 }, { n: 11, q: 'طيارة', key: 2 }, { n: 12, q: 'عش عصفور', key: 3 },
+            { n: 13, q: 'عربية إسعاف', key: 2 }, { n: 14, q: 'إبرة خياطة', key: 1 }, { n: 15, q: 'مسمار عادة', key: 2 }, { n: 16, q: 'بندقية', key: 3 },
+            { n: 17, q: 'مسمار بورمة', key: 4 }, { n: 18, q: 'غطاء قلاوظ', key: 3 }, { n: 19, q: 'مركب', key: 3 }, { n: 20, q: 'شمس', key: 3 },
+            { n: 21, q: 'كرة بيسبول', key: 3 }, { n: 22, q: 'دائرة بيضاء', key: 2 }, { n: 23, q: 'خطاب', key: 3 }, { n: 24, q: 'ذرة', key: 4 },
+            { n: 25, q: 'قطتين', key: 3 }, { n: 26, q: 'إيد شكل البطة', key: 4 }, { n: 27, q: 'بنت', key: 2 }, { n: 28, q: 'سفينة', key: 1 },
+            { n: 29, q: 'أرنب', key: 3 }, { n: 30, q: 'سمكة', key: 4 }, { n: 31, q: 'عصفورة', key: 2 }, { n: 32, q: 'قلم', key: 1 },
+            { n: 33, q: 'فتاحة', key: 2 }, { n: 34, q: 'سهم يسار بلا علامات', key: 3 }, { n: 35, q: 'مستطيل', key: 3 }, { n: 36, q: 'نفس الشكل منحني', key: 4 },
+            { n: 37, q: 'زرار', key: 1 }, { n: 38, q: 'آيس كريم', key: 2 }, { n: 39, q: 'شاكوش', key: 4 }, { n: 40, q: 'تفاحة', key: 2 },
+            { n: 41, q: 'تناظر بصري (٤١)', key: 1 }, { n: 42, q: 'تناظر بصري (٤٢)', key: 2 }
+          ]
+        },
+        {
+          id: 'VE', num: 5, code: 'VE', tab: 't4_expression',
+          nameAr: 'التعبير اللغوي', nameEn: 'Verbal Expression',
+          type: 've_matrix', totalItems: 4,
+          basalRule: 'لا توجد قاعدة اختبار.',
+          ceilingRule: 'لا يوجد سقف اختبار (تُعطى الأدوات الأربع لجميع الأعمار).',
+          startRule: 'البدء بالمثال التوضيحي (المسمار) لجميع الأعمار ثم الأدوات الأربع.',
+          scoringRule: 'اطلب وصفاً كاملاً لكل أداة ("قل كل شيء تعرفه عن ده"). درجة لكل فكرة مناسبة ضمن المعايير العشرة.',
+          examples: { all: [{ label: 'مثال توضيحي: مسمار', ans: 'لا يُحتسب في الدرجة الخام' }] },
+          objects: ['الكرة', 'المكعب', 'الظرف', 'الزرار'],
+          criteria: [
+            '١- التسمية', '٢- اللون', '٣- الشكل', '٤- المكونات', '٥- الوظيفة',
+            '٦- الأجزاء المتميزة', '٧- العدد', '٨- صفات أخرى (الحجم، الوزن، الملمس، اللمعان)',
+            '٩- المقارنة', '١٠- شخص / مكان / أشياء مرتبطة بالأداة'
+          ]
+        },
+        {
+          id: 'ME', num: 6, code: 'ME', tab: 't4_expression',
+          nameAr: 'التعبير اليدوي', nameEn: 'Manual Expression',
+          type: 'me_checklist', totalItems: 15,
+          basalRule: 'لا توجد قاعدة اختبار.',
+          ceilingRule: 'لا يوجد سقف اختبار (تُطبق الفقرات الـ ١٥ لجميع الأعمار).',
+          startRule: 'البدء بالمثال التوضيحي (شاكوش، فنجان وبراد) لجميع الأعمار.',
+          scoringRule: 'يشرح الطفل عمل الأدوات بالتعبير اليدوي الإيمائي. درجة لكل حركة مقبولة يقوم بها الطفل.',
+          examples: { all: [{ label: 'أ- شاكوش (أداة حقيقية)', ans: 'تدريب' }, { label: 'ب- فنجان وبراد', ans: 'تدريب' }] },
+          items: [
+            { n: 1, title: 'جيتار', actions: ['النقر على الأوتار بإحدى اليدين', 'وضع اليد الأخرى بعيدة عن الجسم', 'تحريك الأصابع والإمساك بيد الجيتار'] },
+            { n: 2, title: 'شوكة وسكينة', actions: ['يطعن بالشوكة', 'يقوم بحركات قطع بالسكينة', 'يحرك يده إلى فمه كما لو كان يأكل'] },
+            { n: 3, title: 'التليفون', actions: ['يحرك إصبعه في حركة دائرية / أزرار', 'وضع اليد الأخرى على الأذن للسماعة'] },
+            { n: 4, title: 'فرشاة ومعجون', actions: ['يلف الأصابع لفتح غطاء المعجون', 'يضغط المعجون على الفرشاة', 'يحرك اليد إلى الفم'] },
+            { n: 5, title: 'مشط ومرآة', actions: ['تحريك اليد إلى الشعر', 'وضع راحة اليد أمام الوجه كمرآة'] },
+            { n: 6, title: 'مفتاح وقفل', actions: ['إمساك القفل في اليد', 'إدخال المفتاح في القفل', 'لف المفتاح لفتحه'] },
+            { n: 7, title: 'مقبض الباب', actions: ['ثني الأصابع وإدارة مفصل اليد مع الدفع أو الشد'] },
+            { n: 8, title: 'نظارة', actions: ['رفع اليدين لوضع نظارة على العينين'] },
+            { n: 9, title: 'المكواة', actions: ['إمساك الفيشة', 'وضع الفيشة في كبس الكهرباء', 'تحريك المكواة فوق الملابس'] },
+            { n: 10, title: 'كاميرا', actions: ['تقريب اليدين من الوجه وإغلاق عين', 'ثني إصبع للضغط على الزر'] },
+            { n: 11, title: 'سماعة طبيب', actions: ['وضع الأصابع في كلا الأذنين', 'وضع نهاية السماعة على الجسم'] },
+            { n: 12, title: 'شنطة سفر', actions: ['فتح السوستة', 'فتح غطاء الشنطة', 'وضع أو أخذ شيء من الشنطة'] },
+            { n: 13, title: 'قلم وبراية', actions: ['وضع القلم في البراية', 'حركة دائرية لتدوير القلم في البراية'] },
+            { n: 14, title: 'صفارة', actions: ['وضع الصفارة بين الشفاه ومسكها بالأصابع'] },
+            { n: 15, title: 'كراسة وقلم', actions: ['فتح الكتاب / الكراسة', 'تقليب الصفحات', 'التظاهر بالكتابة'] }
+          ]
+        },
+        {
+          id: 'GC', num: 7, code: 'GC', tab: 't5_closure',
+          nameAr: 'الإغلاق اللغوي', nameEn: 'Grammatic Closure',
+          type: 'verbal', totalItems: 32,
+          basalRule: 'لا توجد قاعدة اختبار.',
+          ceilingRule: 'أقل من ٦ سنوات: ٦ إجابات غير صحيحة متتالية | أكبر من ٦ سنوات: لا يوجد سقف.',
+          startRule: 'البدء بالمثال التوضيحي ١ + فقرة ١ لجميع الأعمار.',
+          scoringRule: 'اقرأ الجملة مشيراً للصورة وقف فجأة ليكمل الطفل الجملة. يسمح بالإعادة مرة واحدة فقط.',
+          examples: { all: [{ label: 'أ- ده سرير ودول ....', ans: 'سريرين' }] },
+          items: [
+            { n: 1, q: 'ده كلب ودول ....', a: 'كلبين' }, { n: 2, q: 'القطة هنا فوق الكرسي القطة هنا فين؟', a: 'تحت الكرسي' },
+            { n: 3, q: 'كل واحد بيلعب بكرته دي كورتها ودي ....', a: 'كرته' }, { n: 4, q: 'إيه اللي في الصورة؟', a: 'كرسي وترابيزة' },
+            { n: 5, q: 'الفار ده جوه المصيدة والفار ده فين؟', a: 'برة المصيدة' }, { n: 6, q: 'الولد ده بيفتح الباب والولد ده خلاص عمل إيه؟', a: 'فتح الباب / خرج' },
+            { n: 7, q: 'دي كوباية مليانة ودي كوباية ....', a: 'فاضية' }, { n: 8, q: 'دي كورة كبيرة ودي كورة ....', a: 'صغيرة' },
+            { n: 9, q: 'الراجل بيروح يشتغل الصبح ويرجع بيته امتى؟', a: 'بالليل' }, { n: 10, q: 'هنا بيروح يشتغل وهنا بيرجع ....', a: 'ينام' },
+            { n: 11, q: 'الراجل ده بيعمل إيه؟', a: 'بيبيض السور' }, { n: 12, q: 'الولد ده فتح الباب والولد ده لسه ....', a: 'حيفتح / ما فتحش' },
+            { n: 13, q: 'الحصان ده كبير وده ....', a: 'صغير' }, { n: 14, q: 'ده أصغر واحد وده ....', a: 'أكبر' },
+            { n: 15, q: 'دي كوباية ودول ....', a: 'كوبايات' }, { n: 16, q: 'الراجل ده بيزرع الشجرة وهنا الشجرة خلاص ....', a: 'اتزرعت' },
+            { n: 17, q: 'الولاد دول هيلعبوا مع بعض لكن البنت دي هتلعب معاهم؟', a: 'لا مش هتلعب وحدها' },
+            { n: 18, q: 'البنت دي معاها مكعبات كتير لكن دي معاها ....', a: 'مكعبات قليلة' },
+            { n: 19, q: 'دي معاها مكعبات أكتر لكن دي معاها ....', a: 'مكعبات أقل' },
+            { n: 20, q: 'الولد ده بيلبس والبنت دي ....', a: 'بتخلع / بتقلع ملابسها' },
+            { n: 21, q: 'القطة دي فين؟', a: 'بين / وسط الكراسي' }, { n: 22, q: 'ده خروف ودول ....', a: 'خرفان' },
+            { n: 23, q: 'ده قلم قصير وده ....', a: 'قلم طويل' }, { n: 24, q: 'دي عجلة ودول ....', a: 'عجلتين' },
+            { n: 25, q: 'هنا الراجل ده بيعلق الصورة وهنا خلاص ....', a: 'اتعلقت' }, { n: 26, q: 'السلحفاة بطيئة والأرنب ....', a: 'سريع' },
+            { n: 27, q: 'الولد ده معاه موزتين ادى موزة لصاحبه وخلى موزة لـ ....', a: 'نفسه / ليه' },
+            { n: 28, q: 'الولد ده بيلبس الشراب قبل الجزمة وبيلبس الجزمة امتى؟', a: 'بعد الشراب' },
+            { n: 29, q: 'ده ولد بيلعب ودول ....', a: 'أولاد بيلعبوا' }, { n: 30, q: 'الولد ده قدام الشجرة والولد ده فين؟', a: 'ورا الشجرة' },
+            { n: 31, q: 'الولاد دول بيلعبوا مع بعض هو عور نفسه، وهي عورت ....', a: 'نفسها' }, { n: 32, q: 'وهم عوروا ....', a: 'نفسهم' }
+          ]
+        },
+        {
+          id: 'VC', num: 8, code: 'VC', tab: 't5_closure',
+          nameAr: 'الإغلاق البصري', nameEn: 'Visual Closure',
+          type: 'vc_timer', totalItems: 4, timerSec: 30,
+          basalRule: 'لا توجد قاعدة اختبار.',
+          ceilingRule: 'زمن محدد ٣٠ ثانية لكل شريحة.',
+          startRule: 'البدء بالمثال التوضيحي (الكلاب - لا يُحسب) لجميع الأعمار ثم الشرائح الأربع.',
+          scoringRule: '٣٠ ثانية لكل شريحة للإشارة إلى أكبر عدد من الأشكال. الدرجة الخام = مجموع الإجابات الصحيحة في الشرائح الأربع.',
+          examples: { all: [{ label: 'مثال توضيحي: الكلاب', ans: 'لا تُحسب درجاته' }] },
+          slides: [
+            { n: 1, title: '١. شريحة السمكة' }, { n: 2, title: '٢. شريحة الأحذية' },
+            { n: 3, title: '٣. شريحة الزجاجات' }, { n: 4, title: '٤. شريحة الشواكيش والمناشير' }
+          ]
+        },
+        {
+          id: 'AM', num: 9, code: 'AM', tab: 't6_memory',
+          nameAr: 'الذاكرة السمعية المتتالية', nameEn: 'Auditory Sequential Memory',
+          type: 'trials2', totalItems: 28, paceMs: 2000, paceLabel: 'مؤشر الإيقاع (فاصل ثانيتين بين كل رقم وآخر)',
+          basalRule: 'لا توجد قاعدة اختبار (البدء ببند ١ لجميع الأعمار).',
+          ceilingRule: 'محاولتان غير صحيحتين في فقرتين متتاليتين.',
+          startRule: 'أقل من ٤ سنوات: مثال توضيحي ١ + فقرة ١ | باقي الأعمار: فقرة ١.',
+          scoringRule: 'فاصل ثانيتين بين كل رقم وآخر. محاولة ١ = ٢ درجة | محاولة ٢ = ١ درجة | فشل = ٠.',
+          examples: { all: [{ label: 'مثال (< ٤ سنوات): ١ - ٢  /  ٢ - ١', ans: 'تكرار السلسلة بالترتيب' }] },
+          items: [
+            { n: 1, seq: '1 - 9' }, { n: 2, seq: '9 - 7' }, { n: 3, seq: '8 - 1 - 1' }, { n: 4, seq: '6 - 4 - 9' },
+            { n: 5, seq: '5 - 2 - 8' }, { n: 6, seq: '3 - 7 - 3 - 3' }, { n: 7, seq: '6 - 3 - 5 - 1' }, { n: 8, seq: '2 - 3 - 9' },
+            { n: 9, seq: '1 - 6 - 8 - 5' }, { n: 10, seq: '4 - 7 - 3 - 9 - 9' }, { n: 11, seq: '6 - 1 - 4 - 2 - 8' }, { n: 12, seq: '1 - 5 - 2 - 9 - 6' },
+            { n: 13, seq: '7 - 3 - 1 - 8 - 4' }, { n: 14, seq: '5 - 9 - 6 - 2 - 7' }, { n: 15, seq: '4 - 8 - 5 - 3 - 3' }, { n: 16, seq: '5 - 2 - 4 - 9 - 3 - 6' },
+            { n: 17, seq: '4 - 7 - 3 - 8 - 1' }, { n: 18, seq: '4 - 9 - 3 - 6 - 7 - 5' }, { n: 19, seq: '9 - 9 - 5 - 7 - 2 - 8' }, { n: 20, seq: '5 - 3 - 6 - 9 - 2 - 7' },
+            { n: 21, seq: '5 - 3 - 6 - 9 - 7' }, { n: 22, seq: '1 - 6 - 2 - 5' }, { n: 23, seq: '2 - 3 - 8 - 1 - 4 - 7 - 6' }, { n: 24, seq: '4 - 9 - 6 - 1 - 7 - 5 - 3' },
+            { n: 25, seq: '8 - 1 - 9 - 2 - 7 - 4' }, { n: 26, seq: '7 - 9 - 6 - 3 - 8 - 5' }, { n: 27, seq: '9 - 4 - 7 - 3 - 1 - 6' }, { n: 28, seq: '4 - 1 - 2 - 5 - 9 - 3 - 6' }
+          ]
+        },
+        {
+          id: 'VM', num: 10, code: 'VM', tab: 't6_memory',
+          nameAr: 'الذاكرة البصرية المتتالية', nameEn: 'Visual Sequential Memory',
+          type: 'trials2', totalItems: 20, timerSec: 5,
+          basalRule: 'لا توجد قاعدة اختبار.',
+          ceilingRule: 'محاولتان غير صحيحتين في فقرتين متتاليتين.',
+          startRule: 'عرض بطاقة تسلسل الرموز لمدة ٥ ثوانٍ ثم إخفاؤها ليقوم الطفل بترتيب الرموز.',
+          scoringRule: 'زمن عرض البطاقة: ٥ ثوانٍ. محاولة ١ = ٢ درجة | محاولة ٢ = ١ درجة | فشل = ٠.',
+          examples: { all: [{ label: 'مثال توضيحي: عرض بطاقة الرموز لمدة ٥ ثوانٍ', ans: 'ترتيب الرموز بنفس التسلسل' }] },
+          items: Array.from({ length: 20 }, (_, i) => ({
+            n: i + 1,
+            seq: `بطاقة تسلسل الرموز البصرية (${i + 1}) — [${i < 4 ? 'رمزان' : i < 8 ? '٣ رموز' : i < 12 ? '٤ رموز' : i < 16 ? '٥ رموز' : '٦-٧ رموز'}]`
+          }))
+        },
+        {
+          id: 'AC', num: 11, code: 'AC', tab: 't7_supp',
+          nameAr: 'الإغلاق السمعي (إضافي)', nameEn: 'Auditory Closure',
+          type: 'verbal', totalItems: 30,
+          basalRule: 'لا توجد قاعدة اختبار.',
+          ceilingRule: '٣ إجابات غير صحيحة متتالية.',
+          startRule: 'البدء بالمثال التوضيحي ١ + فقرة ١ لجميع الأعمار.',
+          scoringRule: 'انطق الكلمة مع حذف بعض الأصوات ("أنا بتكلم عن مين؟"). يسمح بالإعادة مرة واحدة فقط.',
+          examples: { all: [{ label: 'أ- با - - ا', ans: 'بابا' }, { label: 'ب- إزا - ة', ans: 'إزازة' }] },
+          items: [
+            { n: 1, q: 'طيا..', a: 'طيارة' }, { n: 2, q: 'شمس..', a: 'شمسية' }, { n: 3, q: 'تفا--', a: 'تفاحة' },
+            { n: 4, q: 'تلي-ون', a: 'تليفون' }, { n: 5, q: 'تلي-زيون', a: 'تليفزيون' }, { n: 6, q: '-كرونة', a: 'مكرونة' },
+            { n: 7, q: 'عج--', a: 'عجلة' }, { n: 8, q: '--بية', a: 'عربية' }, { n: 9, q: 'خ-وف', a: 'خروف' },
+            { n: 10, q: 'بطا-س', a: 'بطاطس' }, { n: 11, q: 'ب--لون', a: 'بنطلون' }, { n: 12, q: '-وباية', a: 'كوباية' },
+            { n: 13, q: 'شوكا-تة', a: 'شوكولاتة' }, { n: 14, q: '-اموسة', a: 'جاموسة' }, { n: 15, q: 'ف--ان', a: 'فستان' },
+            { n: 16, q: 'ع-فو-ة', a: 'عصفورة' }, { n: 17, q: 'ك-بيو-ر', a: 'كمبيوتر' }, { n: 18, q: 'م-كب', a: 'مركب' },
+            { n: 19, q: '-زخا--', a: 'أجزخانة' }, { n: 20, q: 'م-وحة', a: 'مروحة' }, { n: 21, q: 'سا--', a: 'ساعة' },
+            { n: 22, q: 'م-تشفى', a: 'مستشفى' }, { n: 23, q: 'طما-م', a: 'طماطم' }, { n: 24, q: 'ت-ابيزة', a: 'ترابيزة' },
+            { n: 25, q: '--لقة', a: 'معلقة' }, { n: 26, q: 'ك-اسة', a: 'كراسة' }, { n: 27, q: 'بو-جاز', a: 'بوتجاز' },
+            { n: 28, q: 'بـ-تقا-ة', a: 'برتقالة' }, { n: 29, q: 'إسك-د-ية', a: 'إسكندرية' }, { n: 30, q: 'أتو--س', a: 'أتوبيس' }
+          ]
+        },
+        {
+          id: 'SB', num: 12, code: 'SB', tab: 't7_supp',
+          nameAr: 'مزج الأصوات (إضافي)', nameEn: 'Sound Blending',
+          type: 'verbal_sections', totalItems: 30, paceMs: 500, paceLabel: 'مؤشر النطق (معدل صوتين في الثانية / ٠.٥ ثانية)',
+          basalRule: 'أقل من ٦ سنوات: ٧ إجابات متتالية صحيحة | أكبر من ٦ سنوات: ٣ إجابات صحيحة متتالية.',
+          ceilingRule: '٣ إجابات غير صحيحة متتالية.',
+          startRule: 'أقل من ٦ سنوات: مثال ١ + فقرة ١ | أكبر من ٦ سنوات: مثال ٢ + فقرة ٨.',
+          scoringRule: 'انطق الأصوات بمعدل صوتين في الثانية. لا يسمح بالإعادة مطلقاً.',
+          examples: {
+            under6: [{ label: 'مثال ١ (بصورة): ك - لب', ans: 'كلب' }],
+            over6: [{ label: 'مثال ٢ (بدون صورة): ك - لب', ans: 'كلب' }, { label: 'مثال ٣ (الجزء ج): أو - ج / ز - ي', ans: 'أوج / زي' }]
+          },
+          items: [
+            { n: 1, sec: 'الجزء أ (١-٧ مصحوبة بصور)', q: 'كورة (مقسمة لأصوات)', a: 'كورة' },
+            { n: 2, sec: 'الجزء أ (١-٧ مصحوبة بصور)', q: 'ر - جل', a: 'رجل' },
+            { n: 3, sec: 'الجزء أ (١-٧ مصحوبة بصور)', q: 'ب - ا - ب', a: 'باب' },
+            { n: 4, sec: 'الجزء أ (١-٧ مصحوبة بصور)', q: 'س - ت', a: 'ست' },
+            { n: 5, sec: 'الجزء أ (١-٧ مصحوبة بصور)', q: 'و - ل - د', a: 'ولد' },
+            { n: 6, sec: 'الجزء أ (١-٧ مصحوبة بصور)', q: 'ق - ل - م', a: 'قلم' },
+            { n: 7, sec: 'الجزء أ (١-٧ مصحوبة بصور)', q: 'ف - ا - ر', a: 'فار' },
+            { n: 8, sec: 'الجزء ب (٨-٢٤ غير مصحوبة بصور)', q: 'أ - س - د', a: 'أسد' },
+            { n: 9, sec: 'الجزء ب (٨-٢٤ غير مصحوبة بصور)', q: 'ب - ي - ض', a: 'بيض' },
+            { n: 10, sec: 'الجزء ب (٨-٢٤ غير مصحوبة بصور)', q: 'ن - مر', a: 'نمر' },
+            { n: 11, sec: 'الجزء ب (٨-٢٤ غير مصحوبة بصور)', q: 'ب - ل - ح', a: 'بلح' },
+            { n: 12, sec: 'الجزء ب (٨-٢٤ غير مصحوبة بصور)', q: 'أ - نا', a: 'أنا' },
+            { n: 13, sec: 'الجزء ب (٨-٢٤ غير مصحوبة بصور)', q: 'ت - مر', a: 'تمر' },
+            { n: 14, sec: 'الجزء ب (٨-٢٤ غير مصحوبة بصور)', q: 'منا - خير', a: 'مناخير' },
+            { n: 15, sec: 'الجزء ب (٨-٢٤ غير مصحوبة بصور)', q: 'س - م - ك', a: 'سمك' },
+            { n: 16, sec: 'الجزء ب (٨-٢٤ غير مصحوبة بصور)', q: 'مر - ك - ب', a: 'مركب' },
+            { n: 17, sec: 'الجزء ب (٨-٢٤ غير مصحوبة بصور)', q: 'ش - ع - ر', a: 'شعر' },
+            { n: 18, sec: 'الجزء ب (٨-٢٤ غير مصحوبة بصور)', q: 'س - عيد', a: 'سعيد' },
+            { n: 19, sec: 'الجزء ب (٨-٢٤ غير مصحوبة بصور)', q: 'و - ر - ق', a: 'ورق' },
+            { n: 20, sec: 'الجزء ب (٨-٢٤ غير مصحوبة بصور)', q: 'م - ك - رو - نة', a: 'مكرونة' },
+            { n: 21, sec: 'الجزء ب (٨-٢٤ غير مصحوبة بصور)', q: 'ت - لي - فو - ن', a: 'تليفون' },
+            { n: 22, sec: 'الجزء ب (٨-٢٤ غير مصحوبة بصور)', q: 'أو - لا - د', a: 'أولاد' },
+            { n: 23, sec: 'الجزء ب (٨-٢٤ غير مصحوبة بصور)', q: 'م - س - تش - فى', a: 'مستشفى' },
+            { n: 24, sec: 'الجزء ب (٨-٢٤ غير مصحوبة بصور)', q: 'إس - كن - در - ية', a: 'إسكندرية' },
+            { n: 25, sec: 'الجزء ج (٢٥-٣٠ كلمات ليس لها معنى)', q: 'ت - بو - ل', a: 'تبول' },
+            { n: 26, sec: 'الجزء ج (٢٥-٣٠ كلمات ليس لها معنى)', q: 'ف - ا - ز - ي - ك', a: 'فازيك' },
+            { n: 27, sec: 'الجزء ج (٢٥-٣٠ كلمات ليس لها معنى)', q: 'ت - ا - ب - ي - ر', a: 'تابير' },
+            { n: 28, sec: 'الجزء ج (٢٥-٣٠ كلمات ليس لها معنى)', q: 'أ - س - ت - ي - ك', a: 'أستيك' },
+            { n: 29, sec: 'الجزء ج (٢٥-٣٠ كلمات ليس لها معنى)', q: 'م - ي - س - ا - ل - و - ن', a: 'ميسالون' },
+            { n: 30, sec: 'الجزء ج (٢٥-٣٠ كلمات ليس لها معنى)', q: 'كا - بو - ل', a: 'كابول' }
+          ]
+        }
+      ];
+
+      const SUBTEST_MAX = {
+        AR: 50, VR: 40, AA: 42, VA: 42, VE: 40, ME: 31,
+        GC: 32, VC: 40, AM: 36, VM: 36, AC: 30, SB: 30
+      };
+
+      const TAB_SUBTESTS = {
+        t2_reception: ['AR', 'VR'],
+        t3_association: ['AA', 'VA'],
+        t4_expression: ['VE', 'ME'],
+        t5_closure: ['GC', 'VC'],
+        t6_memory: ['AM', 'VM'],
+        t7_supp: ['AC', 'SB']
+      };
+
+      // ==================== 2. NORMATIVE CONVERSION ====================
+      function estimateNorm(subId, raw, chronoMonths) {
+        const maxR = SUBTEST_MAX[subId] || 40;
+        const ratio = Math.min(1, Math.max(0, raw / maxR));
+        const plaMonths = Math.round(24 + ratio * 100);
+        const y = Math.floor(plaMonths / 12);
+        const m = plaMonths % 12;
+
+        const refM = chronoMonths && chronoMonths >= 24 ? chronoMonths : 88;
+        const diffRatio = (plaMonths - refM) / Math.max(24, refM * 0.25);
+        const ss = Math.round(Math.min(60, Math.max(12, 36 + diffRatio * 6)));
+        return { ageY: String(y), ageM: String(m), ss: String(ss) };
+      }
+
+      // ==================== 3. DEMO CASE & EMPTY STATE ====================
+      function createDemoState() {
+        const seqMap = (start, last, wrongs) => {
+          const obj = {};
+          for (let i = start; i <= last; i++) obj[i] = wrongs.includes(i) ? 'wrong' : 'correct';
+          return obj;
+        };
+        const choiceMap = (subId, start, last, wrongs) => {
+          const sub = SUBTESTS.find(s => s.id === subId);
+          const status = {}, chosen = {};
+          for (let i = start; i <= last; i++) {
+            const k = sub.items.find(it => it.n === i)?.key || 1;
+            if (wrongs.includes(i)) {
+              status[i] = 'wrong';
+              chosen[i] = k === 1 ? 2 : 1;
+            } else {
+              status[i] = 'correct';
+              chosen[i] = k;
+            }
+          }
+          return { status, chosen };
+        };
+
+        const vr = choiceMap('VR', 11, 31, [25, 29, 30, 31]);
+        const va = choiceMap('VA', 21, 32, [27, 30, 31, 32]);
+        const me = {};
+        SUBTESTS.find(s => s.id === 'ME').items.forEach(it => {
+          it.actions.forEach((_, idx) => { me[`${it.n}_${idx}`] = true; });
+        });
+        delete me['9_0'];
+        delete me['12_2'];
+
+        return {
+          caseInfo: {
+            code: 'حالة تجريبية (نموذج استرشادي)',
+            dob: '2019-08-08',
+            dot: '2026-12-08',
+            referral: 'عيادة التخاطب وتنمية المهارات اللغوية',
+            examiner: 'أخصائي التخاطب والتربية الخاصة',
+            bracket: 'over6'
+          },
+          activeTab: 't1_overview',
+          activeSubtest: 'AR',
+          introCollapsed: false,
+          responses: {
+            AR: seqMap(11, 33, [23, 28, 31, 32, 33]),
+            VR: vr.status,
+            VR_choice: vr.chosen,
+            AA: seqMap(11, 26, [21, 24, 25, 26]),
+            VA: va.status,
+            VA_choice: va.chosen,
+            VE: {
+              0: { text: 'كرة دائرية حمراء من المطاط تُستخدم للعب وتقفز عند رميها.', checks: { 0: true, 1: true, 2: true, 3: true, 4: true, 7: true, 9: true } },
+              1: { text: 'مكعب خشبي أزرق له ستة أوجه مربعة يُستخدم في البناء.', checks: { 0: true, 1: true, 2: true, 3: true, 4: true, 5: true } },
+              2: { text: 'ظرف ورقي أبيض مستطيل نضع بداخله الرسالة ونغلقه لإرسالها.', checks: { 0: true, 1: true, 2: true, 3: true, 4: true, 7: true, 9: true } },
+              3: { text: 'زر بلاستيكي دائري صغير به فتحتان يُخاط لتثبيت القميص.', checks: { 0: true, 2: true, 3: true, 4: true, 5: true, 6: true } }
+            },
+            ME: me,
+            GC: seqMap(1, 32, [10, 12, 14, 16, 17, 19, 21, 22, 25, 27, 28, 30, 31, 32]),
+            VC: { 1: 7, 2: 7, 3: 6, 4: 6 },
+            AM: { 1: 't1', 2: 't1', 3: 't1', 4: 't1', 5: 't1', 6: 't1', 7: 't2', 8: 't2', 9: 't2', 10: 't2', 11: 'fail', 12: 'fail' },
+            VM: { 1: 't1', 2: 't1', 3: 't1', 4: 't1', 5: 't1', 6: 't1', 7: 't1', 8: 't1', 9: 't1', 10: 't2', 11: 't2', 12: 't2', 13: 't2', 14: 'fail', 15: 'fail' },
+            AC: seqMap(1, 23, [15, 21, 22, 23]),
+            SB: seqMap(8, 21, [16, 19, 20, 21])
+          },
+          norms: {
+            AR: { ageY: '6', ageM: '2', ss: '31' },
+            VR: { ageY: '8', ageM: '6', ss: '42' },
+            AA: { ageY: '6', ageM: '0', ss: '30' },
+            VA: { ageY: '8', ageM: '8', ss: '43' },
+            VE: { ageY: '6', ageM: '8', ss: '33' },
+            ME: { ageY: '8', ageM: '10', ss: '44' },
+            GC: { ageY: '5', ageM: '6', ss: '26' },
+            VC: { ageY: '8', ageM: '2', ss: '41' },
+            AM: { ageY: '5', ageM: '4', ss: '25' },
+            VM: { ageY: '8', ageM: '4', ss: '42' },
+            AC: { ageY: '6', ageM: '1', ss: '29' },
+            SB: { ageY: '6', ageM: '3', ss: '31' }
+          },
+          notes: 'أظهرت الحالة تعاوناً إيجابياً وانتباهاً بصرياً مرتفعاً طوال الجلسة، مع تفوق دال في القناة البصرية الحركية والتعبير الإيمائي مقابل ضعف دال في الذاكرة السمعية المتتالية والإغلاق اللغوي والسمعي.'
+        };
+      }
+
+      function createEmptyState() {
+        const today = new Date().toISOString().split('T')[0];
+        const norms = {};
+        SUBTESTS.forEach(s => { norms[s.id] = { ageY: '', ageM: '', ss: '' }; });
+        return {
+          caseInfo: {
+            code: '',
+            dob: '',
+            dot: today,
+            referral: '',
+            examiner: 'أخصائي التخاطب والتربية الخاصة',
+            bracket: 'over6'
+          },
+          activeTab: 't1_overview',
+          activeSubtest: 'AR',
+          introCollapsed: false,
+          responses: {
+            AR: {}, VR: {}, AA: {}, VA: {},
+            VE: { 0: { text: '', checks: {} }, 1: { text: '', checks: {} }, 2: { text: '', checks: {} }, 3: { text: '', checks: {} } },
+            ME: {}, GC: {}, VC: { 1: 0, 2: 0, 3: 0, 4: 0 },
+            AM: {}, VM: {}, AC: {}, SB: {}
+          },
+          norms,
+          notes: ''
+        };
+      }
+
+      const STORAGE_KEY = 'itpa_baseera_fusha_v5';
+      let state = null;
+      const timers = {};
+
+      function loadInitialState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && parsed.caseInfo && parsed.responses) return parsed;
+          }
+        } catch (e) {}
+        return createDemoState();
+      }
+
+      function persistState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      // ==================== 4. AGE & SCORE HELPERS ====================
+      function getAgeDetails() {
+        const { dob, dot, bracket } = state.caseInfo;
+        if (!dob || !dot) {
+          return {
+            valid: false, years: null, months: null, days: null, totalMonths: 88,
+            isOver6: bracket === 'over6',
+            isUnder4: bracket === 'under4',
+            ruleLabel: bracket === 'over6' ? 'أكبر من ٦ سنوات (≥ ٦ سنوات)' : bracket === 'under4' ? 'أقل من ٤ سنوات' : 'من ٤ إلى ٦ سنوات (< ٦ سنوات)'
+          };
+        }
+        const d1 = new Date(dob);
+        const d2 = new Date(dot);
+        if (isNaN(d1) || isNaN(d2) || d2 < d1) {
+          return { valid: false, years: 0, months: 0, days: 0, totalMonths: 88, isOver6: true, isUnder4: false, ruleLabel: 'تاريخ غير صالح' };
+        }
+        let y = d2.getFullYear() - d1.getFullYear();
+        let m = d2.getMonth() - d1.getMonth();
+        let d = d2.getDate() - d1.getDate();
+        if (d < 0) {
+          m -= 1;
+          d += new Date(d2.getFullYear(), d2.getMonth(), 0).getDate();
+        }
+        if (m < 0) {
+          y -= 1;
+          m += 12;
+        }
+        const totalM = y * 12 + m;
+        const isOver6 = totalM >= 72;
+        const isUnder4 = totalM < 48;
+        const ruleLabel = isUnder4 ? 'أقل من ٤ سنوات' : isOver6 ? 'أكبر من ٦ سنوات (≥ ٦ سنوات)' : 'من ٤ إلى ٦ سنوات (< ٦ سنوات)';
+        return { valid: true, years: y, months: m, days: d, totalMonths: totalM, isOver6, isUnder4, ruleLabel };
+      }
+
+      function getRawScore(subId) {
+        const r = state.responses[subId];
+        if (!r) return 0;
+
+        if (['AR', 'VR', 'AA', 'VA', 'GC', 'AC', 'SB'].includes(subId)) {
+          const entries = Object.entries(r).filter(([_, v]) => v === 'correct' || v === 'wrong');
+          if (!entries.length) return 0;
+          let last = 0, wrongs = 0;
+          entries.forEach(([k, v]) => {
+            const n = parseInt(k, 10);
+            if (n > last) last = n;
+            if (v === 'wrong') wrongs++;
+          });
+          return Math.max(0, last - wrongs);
+        }
+        if (subId === 'VE') {
+          return [0, 1, 2, 3].reduce((sum, idx) => sum + Object.values(r[idx]?.checks || {}).filter(Boolean).length, 0);
+        }
+        if (subId === 'ME') {
+          return Object.values(r).filter(Boolean).length;
+        }
+        if (subId === 'VC') {
+          return [1, 2, 3, 4].reduce((sum, s) => sum + (parseInt(r[s], 10) || 0), 0);
+        }
+        if (subId === 'AM' || subId === 'VM') {
+          return Object.values(r).reduce((sum, v) => sum + (v === 't1' ? 2 : v === 't2' ? 1 : 0), 0);
+        }
+        return 0;
+      }
+
+      function hasActivity(subId) {
+        const r = state.responses[subId];
+        if (!r) return false;
+        if (subId === 'VE') return [0, 1, 2, 3].some(i => Object.values(r[i]?.checks || {}).some(Boolean) || (r[i]?.text || '').trim().length > 0);
+        if (subId === 'VC') return [1, 2, 3, 4].some(s => (parseInt(r[s], 10) || 0) > 0);
+        return Object.keys(r).length > 0;
+      }
+
+      function updateNormAuto(subId) {
+        if (!hasActivity(subId)) {
+          state.norms[subId] = { ageY: '', ageM: '', ss: '' };
+          return;
+        }
+        const raw = getRawScore(subId);
+        const age = getAgeDetails();
+        state.norms[subId] = estimateNorm(subId, raw, age.totalMonths);
+      }
+
+      function getAlertForSubtest(subId) {
+        const age = getAgeDetails();
+        const r = state.responses[subId] || {};
+        const sub = SUBTESTS.find(s => s.id === subId);
+        if (!sub) return null;
+
+        if (['AR', 'VR'].includes(subId)) {
+          for (let s = 1; s <= sub.totalItems - 6; s++) {
+            let w = 0;
+            for (let j = s; j < s + 7; j++) if (r[j] === 'wrong') w++;
+            if (w >= 3) return { type: 'ceiling', text: `تنبيه السقف: ٣ إجابات خاطئة ضمن ٧ فقرات متتالية (${s} - ${s + 6}). يُوقف الاختبار.` };
+          }
+          if (age.isOver6) {
+            let streak = 0;
+            for (let i = 11; i <= sub.totalItems; i++) {
+              if (r[i] === 'correct') {
+                streak++;
+                if (streak >= 5) return { type: 'basal', text: 'القاعدة محققة: ٥ إجابات صحيحة متتالية.' };
+              } else streak = 0;
+            }
+          }
+        }
+        if (['AA', 'VA', 'AC', 'SB'].includes(subId)) {
+          let w = 0;
+          for (let i = 1; i <= sub.totalItems; i++) {
+            if (r[i] === 'wrong') {
+              w++;
+              if (w >= 3) return { type: 'ceiling', text: `تنبيه السقف: ٣ إجابات خاطئة متتالية عند الفقرة (${i}). يُوقف الاختبار.` };
+            } else if (r[i] === 'correct') w = 0;
+          }
+        }
+        if (subId === 'GC' && !age.isOver6) {
+          let w = 0;
+          for (let i = 1; i <= sub.totalItems; i++) {
+            if (r[i] === 'wrong') {
+              w++;
+              if (w >= 6) return { type: 'ceiling', text: `تنبيه السقف (< ٦ سنوات): ٦ إجابات خاطئة متتالية عند الفقرة (${i}).` };
+            } else if (r[i] === 'correct') w = 0;
+          }
+        }
+        if (subId === 'AM' || subId === 'VM') {
+          let f = 0;
+          for (let i = 1; i <= sub.totalItems; i++) {
+            if (r[i] === 'fail') {
+              f++;
+              if (f >= 2) return { type: 'ceiling', text: `تنبيه السقف: محاولتان غير صحيحتين في فقرتين متتاليتين عند الفقرة (${i}).` };
+            } else if (r[i] === 't1' || r[i] === 't2') f = 0;
+          }
+        }
+        return null;
+      }
+
+      // ==================== 5. VIEW SWITCHING & OVERVIEW SYNC ====================
+      function syncHeaderAndOverview() {
+        document.getElementById('inp-code').value = state.caseInfo.code || '';
+        document.getElementById('inp-dob').value = state.caseInfo.dob || '';
+        document.getElementById('inp-dot').value = state.caseInfo.dot || '';
+        document.getElementById('inp-referral').value = state.caseInfo.referral || '';
+        document.getElementById('inp-examiner').value = state.caseInfo.examiner || '';
+        document.getElementById('inp-bracket').value = state.caseInfo.bracket || 'over6';
+
+        const age = getAgeDetails();
+        document.getElementById('box-age-text').textContent = age.valid
+          ? `${age.years} سنة ، ${age.months} شهر ، ${age.days} يوم`
+          : '— سنة ، — شهر ، — يوم';
+        document.getElementById('box-age-rule').textContent = age.ruleLabel;
+        document.getElementById('hdr-age').textContent = age.valid ? `${age.years}س ${age.months}ش` : age.ruleLabel.split(' ')[0];
+
+        const done = SUBTESTS.filter(s => hasActivity(s.id)).length;
+        document.getElementById('hdr-done').textContent = `${done}/12`;
+
+        // Intro collapse toggle
+        const body = document.getElementById('intro-narrative-body');
+        const toggleBtn = document.getElementById('btn-toggle-intro');
+        if (state.introCollapsed) {
+          body.classList.add('hidden');
+          toggleBtn.textContent = 'إظهار المقدمة التعريفية ▼';
+        } else {
+          body.classList.remove('hidden');
+          toggleBtn.textContent = 'طيّ المقدمة التعريفية ▲';
+        }
+
+        // Overview KPIs
+        const enteredSS = SUBTESTS.map(s => parseFloat(state.norms[s.id]?.ss)).filter(v => !isNaN(v));
+        const meanSS = enteredSS.length ? (enteredSS.reduce((a, b) => a + b, 0) / enteredSS.length).toFixed(1) : '—';
+        const aud = calcGroupAvg(['AR', 'AA', 'VE', 'AM', 'GC', 'AC', 'SB']);
+        const vis = calcGroupAvg(['VR', 'VA', 'ME', 'VM', 'VC']);
+
+        document.getElementById('overview-kpis').innerHTML = `
+          <div class="kpi-box" style="background:var(--accent-royal-soft);border-color:#bfdbfe;">
+            <div class="k-lbl" style="color:#1d4ed8;">متوسط الدرجات القياسية العام</div>
+            <div class="k-val">${meanSS} <span style="font-size:12px;font-weight:600;color:#64748b;">(المعياري = ٣٦)</span></div>
+            <div class="k-sub">الاختبارات المكتملة: <strong>${done} من ١٢</strong></div>
+          </div>
+          <div class="kpi-box" style="background:var(--accent-rose-soft);border-color:#fecdd3;">
+            <div class="k-lbl" style="color:var(--accent-rose);">القناة السمعية الصوتية</div>
+            <div class="k-val" style="color:#881337;">${aud.ssText}</div>
+            <div class="k-sub">المكافئ العمري: <strong>${aud.ageText}</strong></div>
+          </div>
+          <div class="kpi-box" style="background:var(--accent-teal-soft);border-color:#a7f3d0;">
+            <div class="k-lbl" style="color:var(--accent-teal);">القناة البصرية الحركية</div>
+            <div class="k-val" style="color:#064e3b;">${vis.ssText}</div>
+            <div class="k-sub">المكافئ العمري: <strong>${vis.ageText}</strong></div>
+          </div>
+        `;
+
+        // Quick Launchers
+        document.getElementById('overview-launchers').innerHTML = SUBTESTS.map(sub => {
+          const raw = getRawScore(sub.id);
+          const ss = state.norms[sub.id]?.ss || '—';
+          const active = hasActivity(sub.id);
+          return `
+            <button type="button" class="btn" data-open-sub="${sub.id}" style="display:block;text-align:right;padding:10px 12px;background:${active ? '#f0f9fb' : '#f8fafc'};border-color:${active ? '#b7d7e2' : '#dbe4ed'};">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
+                <span class="badge-pill">${sub.num}. ${sub.code}</span>
+                <span style="font-size:11.5px;color:var(--accent-petrol-dark);">خام: ${raw} | SS: ${ss}</span>
+              </div>
+              <div style="font-size:13.5px;font-weight:800;color:var(--text-heading);">${sub.nameAr}</div>
+              <div style="font-size:11.5px;font-weight:600;color:var(--text-muted);">${sub.nameEn}</div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function switchTab(tabId) {
+        state.activeTab = tabId;
+        if (TAB_SUBTESTS[tabId] && !TAB_SUBTESTS[tabId].includes(state.activeSubtest)) {
+          state.activeSubtest = TAB_SUBTESTS[tabId][0];
+        }
+        persistState();
+
+        document.querySelectorAll('#tabs-bar .tab-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+
+        document.getElementById('view-t1_overview').classList.add('hidden');
+        document.getElementById('view-subtests').classList.add('hidden');
+        document.getElementById('view-t8_report').classList.add('hidden');
+
+        if (tabId === 't1_overview') {
+          document.getElementById('view-t1_overview').classList.remove('hidden');
+          syncHeaderAndOverview();
+        } else if (tabId === 't8_report') {
+          document.getElementById('view-t8_report').classList.remove('hidden');
+          renderReport(true);
+        } else {
+          document.getElementById('view-subtests').classList.remove('hidden');
+          renderSubtestSwitcher(tabId);
+          renderSubtestBody();
+        }
+      }
+
+      function renderSubtestSwitcher(tabId) {
+        const ids = TAB_SUBTESTS[tabId] || ['AR', 'VR'];
+        document.getElementById('subtest-pills-bar').innerHTML = ids.map(id => {
+          const sub = SUBTESTS.find(s => s.id === id);
+          const isCur = id === state.activeSubtest;
+          const raw = getRawScore(id);
+          return `
+            <button type="button" class="sub-tab-btn ${isCur ? 'active' : ''}" data-switch-sub="${id}">
+              <span>${sub.num}. ${sub.nameAr} (${sub.code})</span>
+              <span class="raw-pill">الدرجة: ${raw}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // ==================== 6. SUBTEST WORKSPACE RENDERER ====================
+      function getStartItemNum(subId) {
+        const age = getAgeDetails();
+        if (!age.isOver6) return 1;
+        if (['AR', 'VR', 'AA'].includes(subId)) return 11;
+        if (subId === 'VA') return 21;
+        if (subId === 'SB') return 8;
+        return 1;
+      }
+
+      function renderSubtestBody() {
+        const sub = SUBTESTS.find(s => s.id === state.activeSubtest) || SUBTESTS[0];
+        const age = getAgeDetails();
+        const raw = getRawScore(sub.id);
+        const startItem = getStartItemNum(sub.id);
+        const alertObj = getAlertForSubtest(sub.id);
+
+        const exList = sub.examples.all || (age.isOver6 ? sub.examples.over6 : sub.examples.under6) || [];
+        const exHTML = exList.length ? `
+          <div class="example-panel">
+            <strong>الأمثلة التوضيحية والتدريبية:</strong>
+            <div style="margin-top:5px;display:flex;flex-wrap:wrap;gap:8px;">
+              ${exList.map(ex => `<span style="background:#ffffff;padding:2px 9px;border-radius:6px;border:1px solid #fcd34d;">${ex.label} ← <strong>${ex.ans}</strong></span>`).join('')}
+            </div>
+          </div>
+        ` : '';
+
+        const alertHTML = alertObj ? `
+          <div class="clinical-alert ${alertObj.type}">
+            <span>${alertObj.type === 'ceiling' ? '🛑' : '✅'}</span>
+            <span>${alertObj.text}</span>
+          </div>
+        ` : '';
+
+        let toolBarHTML = '';
+        if (sub.timerSec && sub.type !== 'vc_timer') {
+          toolBarHTML = `
+            <div class="timer-bar">
+              <div style="flex:1;min-width:200px;">
+                <div style="font-size:12px;color:#cbd5e1;">مؤقت العرض القياسي (${sub.timerSec} ثوانٍ)</div>
+                <div id="clock-${sub.id}" class="timer-clock">00:0${sub.timerSec}</div>
+                <div class="progress-track"><div id="bar-${sub.id}" class="progress-fill"></div></div>
+              </div>
+              <div style="display:flex;gap:7px;">
+                <button type="button" class="btn btn-petrol" data-timer-start="clock-${sub.id}" data-bar="bar-${sub.id}" data-sec="${sub.timerSec}">▶ بدء المؤقت</button>
+                <button type="button" class="btn" data-timer-reset="clock-${sub.id}" data-bar="bar-${sub.id}" data-sec="${sub.timerSec}">إعادة</button>
+              </div>
+            </div>
+          `;
+        } else if (sub.paceMs) {
+          toolBarHTML = `
+            <div class="timer-bar">
+              <div>
+                <div style="font-size:12px;color:#cbd5e1;">${sub.paceLabel}</div>
+                <div id="pace-readout-${sub.id}" style="font-size:15px;font-weight:800;color:#67e8f9;">جاهز للنطق الإيقاعي</div>
+              </div>
+              <div style="display:flex;gap:7px;">
+                <button type="button" class="btn btn-petrol" data-pace-start="${sub.id}" data-ms="${sub.paceMs}">▶ تشغيل الإيقاع</button>
+                <button type="button" class="btn" data-pace-stop="${sub.id}">إيقاف</button>
+              </div>
+            </div>
+          `;
+        }
+
+        let tableHTML = '';
+        if (sub.type === 'yesno' || sub.type === 'verbal' || sub.type === 'verbal_sections') {
+          tableHTML = buildVerbalItemsTable(sub, startItem);
+        } else if (sub.type === 'choice4') {
+          tableHTML = buildChoice4Table(sub, startItem);
+        } else if (sub.type === 've_matrix') {
+          tableHTML = buildVEMatrixTable(sub);
+        } else if (sub.type === 'me_checklist') {
+          tableHTML = buildMEChecklistTable(sub);
+        } else if (sub.type === 'vc_timer') {
+          tableHTML = buildVCSlidesTable(sub);
+        } else if (sub.type === 'trials2') {
+          tableHTML = buildTrials2Table(sub);
+        }
+
+        const idx = SUBTESTS.findIndex(s => s.id === sub.id);
+        const prev = idx > 0 ? SUBTESTS[idx - 1] : null;
+        const next = idx < SUBTESTS.length - 1 ? SUBTESTS[idx + 1] : null;
+
+        document.getElementById('subtest-workspace').innerHTML = `
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <span class="badge-pill">اختبار (${sub.num}) — ${sub.code}</span>
+                <h2 class="card-title" style="margin-top:4px;">${sub.nameAr} <span style="font-size:13px;font-weight:600;color:var(--text-muted);">(${sub.nameEn})</span></h2>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;background:#1e3a4c;color:#ffffff;padding:7px 13px;border-radius:12px;">
+                <div>
+                  <div style="font-size:11px;color:#cbd5e1;">الدرجة الخام</div>
+                  <div style="font-size:20px;font-weight:800;color:#67e8f9;line-height:1.1;">${raw}</div>
+                </div>
+                <button type="button" class="btn btn-soft-rose" style="padding:4px 9px;font-size:12px;" data-clear-sub="${sub.id}">تصفير</button>
+              </div>
+            </div>
+
+            <div class="rules-two-col">
+              <div class="rule-panel"><strong>نقطة البداية والقاعدة:</strong>${sub.startRule} ${sub.basalRule}</div>
+              <div class="rule-panel"><strong>سقف التوقف والتصحيح:</strong>${sub.ceilingRule} ${sub.scoringRule}</div>
+            </div>
+
+            ${exHTML}
+            ${alertHTML}
+            ${toolBarHTML}
+            ${tableHTML}
+
+            <div style="margin-top:15px;padding-top:11px;border-top:1px solid #eef2f6;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;">
+              ${prev ? `<button type="button" class="btn" data-open-sub="${prev.id}">→ السابق: ${prev.nameAr}</button>` : '<div></div>'}
+              ${next ? `<button type="button" class="btn btn-petrol" data-open-sub="${next.id}">التالي: ${next.nameAr} ←</button>` : `<button type="button" class="btn btn-royal" data-goto-tab="t8_report">عرض التقرير الشامل والرسومات ←</button>`}
+            </div>
+          </div>
+        `;
+      }
+
+      function buildVerbalItemsTable(sub, startItem) {
+        const r = state.responses[sub.id] || {};
+        let lastSec = '';
+        const rows = sub.items.map(it => {
+          const st = r[it.n];
+          let secTr = '';
+          if (it.sec && it.sec !== lastSec) {
+            lastSec = it.sec;
+            secTr = `<tr class="sec-banner"><td colspan="4">${it.sec}</td></tr>`;
+          }
+          const startTr = (it.n === startItem && startItem > 1)
+            ? `<tr class="start-banner"><td colspan="4">▼ نقطة البداية الموصى بها لعمر الحالة الحالي (فقرة ${startItem})</td></tr>`
+            : '';
+          const cls = st === 'correct' ? 'is-correct' : st === 'wrong' ? 'is-wrong' : '';
+          return `
+            ${secTr}${startTr}
+            <tr class="${cls}">
+              <td style="text-align:center;font-weight:800;width:42px;">${it.n}</td>
+              <td style="font-weight:700;color:var(--text-heading);">${it.q}</td>
+              <td style="text-align:center;"><span class="badge-pill">${it.a}</span></td>
+              <td style="text-align:center;white-space:nowrap;">
+                <button type="button" class="sc-btn ${st === 'correct' ? 'on-plus' : ''}" data-item-score="${sub.id}:${it.n}:correct">+</button>
+                <button type="button" class="sc-btn ${st === 'wrong' ? 'on-minus' : ''}" data-item-score="${sub.id}:${it.n}:wrong">-</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        return `
+          <div class="table-scroll">
+            <table class="itpa-table">
+              <thead>
+                <tr>
+                  <th style="width:42px;">#</th>
+                  <th style="text-align:right;">الفقرة / المثير اللفظي</th>
+                  <th>الإجابة النموذجية</th>
+                  <th style="width:105px;">التصحيح</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      function buildChoice4Table(sub, startItem) {
+        const r = state.responses[sub.id] || {};
+        const ch = state.responses[`${sub.id}_choice`] || {};
+        const rows = sub.items.map(it => {
+          const st = r[it.n];
+          const chosen = ch[it.n];
+          const startTr = (it.n === startItem && startItem > 1)
+            ? `<tr class="start-banner"><td colspan="4">▼ نقطة البداية الموصى بها لعمر الحالة الحالي (فقرة ${startItem})</td></tr>`
+            : '';
+          const cls = st === 'correct' ? 'is-correct' : st === 'wrong' ? 'is-wrong' : '';
+          const btns = [1, 2, 3, 4].map(num => {
+            let c = 'sc-btn';
+            if (chosen === num) c += (num === it.key ? ' on-plus' : ' on-minus');
+            else if (num === it.key) c += ' key-hint';
+            return `<button type="button" class="${c}" data-choice4="${sub.id}:${it.n}:${num}:${it.key}">${num}</button>`;
+          }).join('');
+          return `
+            ${startTr}
+            <tr class="${cls}">
+              <td style="text-align:center;font-weight:800;width:42px;">${it.n}</td>
+              <td style="font-weight:700;color:var(--text-heading);">${it.q}</td>
+              <td style="text-align:center;font-weight:800;color:var(--accent-petrol-dark);">(${it.key})</td>
+              <td style="text-align:center;white-space:nowrap;">${btns}</td>
+            </tr>
+          `;
+        }).join('');
+
+        return `
+          <div class="table-scroll">
+            <table class="itpa-table">
+              <thead>
+                <tr>
+                  <th style="width:42px;">#</th>
+                  <th style="text-align:right;">الصورة المثيرة</th>
+                  <th style="width:68px;">المفتاح</th>
+                  <th style="width:180px;">اختيار الطفل (١ - ٤)</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      function buildVEMatrixTable(sub) {
+        const ve = state.responses.VE;
+        const cards = sub.objects.map((obj, idx) => {
+          const cnt = Object.values(ve[idx]?.checks || {}).filter(Boolean).length;
+          return `
+            <div class="rule-panel" style="background:#ffffff;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+                <strong style="margin:0;">(${idx + 1}) ${obj}</strong>
+                <span class="badge-pill">${cnt} / 10</span>
+              </div>
+              <textarea class="textarea" rows="2" data-ve-text="${idx}" placeholder="دوّن وصف الطفل اللفظي لـ (${obj})...">${ve[idx]?.text || ''}</textarea>
+            </div>
+          `;
+        }).join('');
+
+        const rows = sub.criteria.map((crit, cIdx) => `
+          <tr>
+            <td style="font-weight:700;color:var(--text-heading);">${crit}</td>
+            ${[0, 1, 2, 3].map(oIdx => {
+              const chk = !!ve[oIdx]?.checks?.[cIdx];
+              return `<td style="text-align:center;"><button type="button" class="sc-btn ${chk ? 'on-plus' : ''}" data-ve-toggle="${oIdx}:${cIdx}">${chk ? '✔' : ''}</button></td>`;
+            }).join('')}
+          </tr>
+        `).join('');
+
+        return `
+          <div class="rules-two-col">${cards}</div>
+          <div class="table-scroll">
+            <table class="itpa-table">
+              <thead>
+                <tr>
+                  <th style="text-align:right;">معايير تقييم الأفكار المعبر عنها</th>
+                  ${sub.objects.map((o, i) => `<th style="width:72px;">${i + 1}. ${o}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      function buildMEChecklistTable(sub) {
+        const me = state.responses.ME || {};
+        const rows = sub.items.map(it => {
+          const sc = it.actions.reduce((acc, _, i) => acc + (me[`${it.n}_${i}`] ? 1 : 0), 0);
+          const acts = it.actions.map((act, i) => {
+            const k = `${it.n}_${i}`;
+            const chk = !!me[k];
+            return `
+              <button type="button" class="me-chk-btn ${chk ? 'checked' : ''}" data-me-toggle="${k}">
+                <span>${chk ? '☑' : '☐'}</span>
+                <span>${act}</span>
+              </button>
+            `;
+          }).join('');
+          return `
+            <tr>
+              <td style="text-align:center;font-weight:800;width:42px;">${it.n}</td>
+              <td style="font-weight:800;color:var(--text-heading);width:115px;">${it.title}</td>
+              <td>${acts}</td>
+              <td style="text-align:center;font-weight:800;color:var(--accent-teal);width:60px;">${sc}/${it.actions.length}</td>
+            </tr>
+          `;
+        }).join('');
+
+        return `
+          <div class="table-scroll">
+            <table class="itpa-table">
+              <thead>
+                <tr>
+                  <th style="width:42px;">#</th>
+                  <th style="text-align:right;width:115px;">الأداة</th>
+                  <th style="text-align:right;">الحركات الإيمائية المقبولة</th>
+                  <th style="width:60px;">الدرجة</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      function buildVCSlidesTable(sub) {
+        const vc = state.responses.VC || { 1: 0, 2: 0, 3: 0, 4: 0 };
+        const rows = sub.slides.map(sl => {
+          const val = parseInt(vc[sl.n], 10) || 0;
+          return `
+            <tr>
+              <td style="font-weight:800;color:var(--text-heading);">${sl.title}</td>
+              <td style="text-align:center;">
+                <div style="display:inline-flex;align-items:center;gap:6px;background:#1e3a4c;color:#ffffff;padding:5px 10px;border-radius:9px;">
+                  <span id="vc-clk-${sl.n}" style="font-family:monospace;font-weight:800;color:#67e8f9;direction:ltr;">00:30</span>
+                  <button type="button" class="btn btn-petrol" style="padding:3px 8px;font-size:11.5px;" data-timer-start="vc-clk-${sl.n}" data-sec="30">بدء</button>
+                  <button type="button" class="btn" style="padding:3px 8px;font-size:11.5px;" data-timer-reset="vc-clk-${sl.n}" data-sec="30">إعادة</button>
+                </div>
+              </td>
+              <td style="text-align:center;">
+                <div class="stepper-wrap">
+                  <button type="button" class="step-btn" data-vc-step="${sl.n}:-1">-</button>
+                  <span class="step-val">${val}</span>
+                  <button type="button" class="step-btn" data-vc-step="${sl.n}:1">+</button>
+                </div>
+              </td>
+              <td style="text-align:center;font-weight:800;font-size:15px;color:var(--accent-teal);">${val}</td>
+            </tr>
+          `;
+        }).join('');
+
+        return `
+          <div class="table-scroll">
+            <table class="itpa-table">
+              <thead>
+                <tr>
+                  <th style="text-align:right;">الشريحة</th>
+                  <th>مؤقت ٣٠ ثانية</th>
+                  <th>عدد الأشكال الصحيحة</th>
+                  <th style="width:65px;">الدرجة</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      function buildTrials2Table(sub) {
+        const r = state.responses[sub.id] || {};
+        const rows = sub.items.map(it => {
+          const val = r[it.n];
+          const pts = val === 't1' ? 2 : val === 't2' ? 1 : val === 'fail' ? 0 : '—';
+          const cls = (val === 't1' || val === 't2') ? 'is-correct' : val === 'fail' ? 'is-wrong' : '';
+          return `
+            <tr class="${cls}">
+              <td style="text-align:center;font-weight:800;width:42px;">${it.n}</td>
+              <td style="text-align:center;font-weight:800;color:var(--text-heading);" dir="ltr">${it.seq}</td>
+              <td style="text-align:center;white-space:nowrap;">
+                <button type="button" class="sc-btn ${val === 't1' ? 'on-plus' : ''}" data-trial2="${sub.id}:${it.n}:t1">م١ (٢)</button>
+                <button type="button" class="sc-btn ${val === 't2' ? 'on-blue' : ''}" data-trial2="${sub.id}:${it.n}:t2">م٢ (١)</button>
+                <button type="button" class="sc-btn ${val === 'fail' ? 'on-minus' : ''}" data-trial2="${sub.id}:${it.n}:fail">فشل (٠)</button>
+              </td>
+              <td style="text-align:center;font-weight:800;color:var(--accent-petrol-dark);width:58px;">${pts}</td>
+            </tr>
+          `;
+        }).join('');
+
+        return `
+          <div class="table-scroll">
+            <table class="itpa-table">
+              <thead>
+                <tr>
+                  <th style="width:42px;">#</th>
+                  <th>السلسلة / البطاقة</th>
+                  <th style="width:185px;">المحاولات</th>
+                  <th style="width:58px;">الدرجة</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      // ==================== 7. REPORT, TABLES, 4 SVG CHARTS & IEP ====================
+      function getAgeMonths(subId) {
+        const n = state.norms[subId] || {};
+        const y = parseFloat(n.ageY);
+        const m = parseFloat(n.ageM);
+        if (isNaN(y) && isNaN(m)) return null;
+        return (isNaN(y) ? 0 : y * 12) + (isNaN(m) ? 0 : m);
+      }
+
+      function fmtYM(months) {
+        if (months === null || isNaN(months)) return '—';
+        const r = Math.round(months);
+        return `${Math.floor(r / 12)} سنة - ${r % 12} شهر`;
+      }
+
+      function calcGroupAvg(codes) {
+        const ssArr = codes.map(c => parseFloat(state.norms[c]?.ss)).filter(v => !isNaN(v));
+        const ageArr = codes.map(c => getAgeMonths(c)).filter(v => v !== null);
+        const ssNum = ssArr.length ? ssArr.reduce((a, b) => a + b, 0) / ssArr.length : null;
+        const ageNum = ageArr.length ? ageArr.reduce((a, b) => a + b, 0) / ageArr.length : null;
+        return {
+          ssNum,
+          ssText: ssNum !== null ? ssNum.toFixed(1) : '—',
+          ageNum,
+          ageText: ageNum !== null ? fmtYM(ageNum) : '—'
+        };
+      }
+
+      function renderReport(rebuildInputs) {
+        const age = getAgeDetails();
+        document.getElementById('rep-code').textContent = state.caseInfo.code.trim() || '—';
+        document.getElementById('rep-dob').textContent = state.caseInfo.dob || '—';
+        document.getElementById('rep-dot').textContent = state.caseInfo.dot || '—';
+        document.getElementById('rep-age').textContent = age.valid ? `${age.years} سنة ، ${age.months} شهر (${age.totalMonths} شهراً)` : '—';
+        document.getElementById('rep-referral').textContent = state.caseInfo.referral.trim() || '—';
+        document.getElementById('rep-examiner').textContent = state.caseInfo.examiner.trim() || '—';
+        document.getElementById('inp-notes').value = state.notes || '';
+
+        const allSS = SUBTESTS.map(s => parseFloat(state.norms[s.id]?.ss)).filter(v => !isNaN(v));
+        const meanSS = allSS.length ? allSS.reduce((a, b) => a + b, 0) / allSS.length : null;
+        const meanStr = meanSS !== null ? meanSS.toFixed(1) : '—';
+
+        document.getElementById('rep-mean-ss').textContent = meanStr;
+        document.getElementById('rep-legend-mean').textContent = meanStr;
+
+        const aud = calcGroupAvg(['AR', 'AA', 'VE', 'AM', 'GC', 'AC', 'SB']);
+        const vis = calcGroupAvg(['VR', 'VA', 'ME', 'VM', 'VC']);
+        const allAges = SUBTESTS.map(s => getAgeMonths(s.id)).filter(v => v !== null);
+        const compPLA = allAges.length ? fmtYM(allAges.reduce((a, b) => a + b, 0) / allAges.length) : '—';
+
+        document.getElementById('report-kpis').innerHTML = `
+          <div class="kpi-box" style="background:var(--accent-royal-soft);border-color:#bfdbfe;">
+            <div class="k-lbl" style="color:#1d4ed8;">متوسط الدرجات القياسية العام</div>
+            <div class="k-val">${meanStr} <span style="font-size:12px;font-weight:600;color:#64748b;">(المعياري = ٣٦)</span></div>
+            <div class="k-sub">العمر النفس لغوي المركب: <strong>${compPLA}</strong></div>
+          </div>
+          <div class="kpi-box" style="background:var(--accent-rose-soft);border-color:#fecdd3;">
+            <div class="k-lbl" style="color:var(--accent-rose);">القناة السمعية الصوتية</div>
+            <div class="k-val" style="color:#881337;">${aud.ssText} <span style="font-size:12px;font-weight:600;">درجة قياسية</span></div>
+            <div class="k-sub">المكافئ العمري: <strong>${aud.ageText}</strong></div>
+          </div>
+          <div class="kpi-box" style="background:var(--accent-teal-soft);border-color:#a7f3d0;">
+            <div class="k-lbl" style="color:var(--accent-teal);">القناة البصرية الحركية</div>
+            <div class="k-val" style="color:#064e3b;">${vis.ssText} <span style="font-size:12px;font-weight:600;">درجة قياسية</span></div>
+            <div class="k-sub">المكافئ العمري: <strong>${vis.ageText}</strong></div>
+          </div>
+          <div class="kpi-box" style="background:var(--accent-amber-soft);border-color:#fde68a;">
+            <div class="k-lbl" style="color:var(--accent-amber);">الفجوة بين القناتين</div>
+            <div class="k-val" style="color:#78350f;">${aud.ssNum !== null && vis.ssNum !== null ? `+${Math.abs(vis.ssNum - aud.ssNum).toFixed(1)}` : '—'}</div>
+            <div class="k-sub">لصالح: <strong>${aud.ssNum !== null && vis.ssNum !== null ? (vis.ssNum >= aud.ssNum ? 'البصرية الحركية' : 'السمعية الصوتية') : '—'}</strong></div>
+          </div>
+        `;
+
+        const tbody = document.getElementById('tbody-master');
+        if (rebuildInputs) {
+          tbody.innerHTML = SUBTESTS.map(sub => {
+            const raw = getRawScore(sub.id);
+            const norm = state.norms[sub.id] || { ageY: '', ageM: '', ss: '' };
+            return `
+              <tr>
+                <td style="font-weight:700;color:var(--text-heading);">${sub.num}- ${sub.nameAr} <span style="color:var(--accent-petrol-dark);font-weight:800;">(${sub.code})</span></td>
+                <td style="text-align:center;font-weight:800;background:#f8fafc;">${raw}</td>
+                <td style="text-align:center;">
+                  <input type="number" min="0" max="18" placeholder="س" value="${norm.ageY}" class="norm-inp" data-norm="${sub.id}:ageY" />
+                  <span> - </span>
+                  <input type="number" min="0" max="11" placeholder="ش" value="${norm.ageM}" class="norm-inp" data-norm="${sub.id}:ageM" />
+                </td>
+                <td style="text-align:center;">
+                  <input type="number" min="1" max="80" placeholder="SS" value="${norm.ss}" class="norm-inp" style="color:var(--accent-petrol-dark);" data-norm="${sub.id}:ss" />
+                </td>
+                <td id="m-cell-${sub.id}" style="text-align:center;color:var(--text-muted);">—</td>
+                <td id="d-cell-${sub.id}" style="text-align:center;font-weight:800;">—</td>
+                <td id="sw-cell-${sub.id}" style="text-align:center;">—</td>
+                <td id="sg-cell-${sub.id}" style="text-align:center;font-weight:700;">—</td>
+              </tr>
+            `;
+          }).join('');
+        }
+
+        SUBTESTS.forEach(sub => {
+          const ssVal = parseFloat(state.norms[sub.id]?.ss);
+          const mC = document.getElementById(`m-cell-${sub.id}`);
+          const dC = document.getElementById(`d-cell-${sub.id}`);
+          const swC = document.getElementById(`sw-cell-${sub.id}`);
+          const sgC = document.getElementById(`sg-cell-${sub.id}`);
+
+          if (!isNaN(ssVal) && meanSS !== null) {
+            const diff = ssVal - meanSS;
+            mC.textContent = meanSS.toFixed(1);
+            dC.textContent = (diff > 0 ? '+' : '') + diff.toFixed(1);
+
+            if (diff >= 6) {
+              dC.style.color = '#0f766e';
+              swC.innerHTML = '<span class="tag-strength">نقطة قوة (+)</span>';
+              sgC.textContent = diff >= 9 ? 'دالة ٠.٠١' : 'دالة ٠.٠٥';
+              sgC.style.color = '#0f766e';
+            } else if (diff <= -6) {
+              dC.style.color = '#be123c';
+              swC.innerHTML = '<span class="tag-weakness">نقطة ضعف (-)</span>';
+              sgC.textContent = diff <= -9 ? 'دالة ٠.٠١' : 'دالة ٠.٠٥';
+              sgC.style.color = '#be123c';
+            } else {
+              dC.style.color = '#475569';
+              swC.innerHTML = '<span style="color:#64748b;">طبيعي</span>';
+              sgC.textContent = 'غير دالة';
+              sgC.style.color = '#94a3b8';
+            }
+          } else {
+            mC.textContent = '—';
+            dC.textContent = '—';
+            swC.textContent = '—';
+            sgC.textContent = '—';
+          }
+        });
+
+        renderSubTables();
+        drawProfileSVG(meanSS);
+        drawChannelsSVG(aud, vis);
+        drawDeviationSVG(meanSS);
+        drawModelFlowSVG(aud, vis);
+        renderClinicalNarrative(meanSS, aud, vis);
+      }
+
+      function renderSubTables() {
+        const block = (title, codes) => {
+          const { ssText, ageText } = calcGroupAvg(codes);
+          const rows = codes.map(c => {
+            const sub = SUBTESTS.find(s => s.code === c);
+            return `
+              <tr>
+                <td style="font-weight:600;">${sub.nameAr} (${c})</td>
+                <td style="text-align:center;">${fmtYM(getAgeMonths(c))}</td>
+                <td style="text-align:center;font-weight:800;color:var(--accent-petrol-dark);">${state.norms[c]?.ss || '—'}</td>
+              </tr>
+            `;
+          }).join('');
+          return `
+            <tr style="background:#e0f2fe;font-weight:800;color:var(--text-heading);"><td colspan="3">${title}</td></tr>
+            ${rows}
+            <tr style="background:#ecfdf5;font-weight:800;color:#065f46;">
+              <td>المتوسط العام</td>
+              <td style="text-align:center;">${ageText}</td>
+              <td style="text-align:center;">${ssText}</td>
+            </tr>
+          `;
+        };
+
+        document.getElementById('tbody-channels').innerHTML =
+          block('١- القناة السمعية الصوتية (AR, AA, VE, AM, GC, AC, SB)', ['AR', 'AA', 'VE', 'AM', 'GC', 'AC', 'SB']) +
+          block('٢- القناة البصرية الحركية (VR, VA, ME, VM, VC)', ['VR', 'VA', 'ME', 'VM', 'VC']);
+
+        document.getElementById('tbody-processes').innerHTML =
+          block('١- عملية الاستقبال (AR, VR)', ['AR', 'VR']) +
+          block('٢- عملية التداعي (AA, VA)', ['AA', 'VA']) +
+          block('٣- عملية التعبير (VE, ME)', ['VE', 'ME']) +
+          block('٤- المستوى التلقائي (GC, VC, AM, VM, AC, SB)', ['GC', 'VC', 'AM', 'VM', 'AC', 'SB']);
+      }
+
+      function drawProfileSVG(childMean) {
+        const el = document.getElementById('chart-profile');
+        const W = 840, H = 250, pL = 42, pR = 22, pT = 22, pB = 46;
+        const plotW = W - pL - pR, plotH = H - pT - pB;
+        const getY = v => pT + plotH - ((Math.min(60, Math.max(12, v)) - 12) / 48) * plotH;
+        const getX = i => pL + (i / (SUBTESTS.length - 1)) * plotW;
+
+        const y42 = getY(42), y30 = getY(30);
+        const grid = [18, 24, 30, 36, 42, 48, 54].map(v => {
+          const y = getY(v);
+          const isM = v === 36;
+          return `
+            <line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="${isM ? '#0f766e' : '#cbd5e1'}" stroke-width="${isM ? '2' : '1'}" ${!isM ? 'stroke-dasharray="3,3"' : ''} />
+            <text x="${pL - 6}" y="${y + 4}" text-anchor="end" font-size="10.5" font-weight="800" fill="${isM ? '#0f766e' : '#64748b'}">${v}</text>
+          `;
+        }).join('');
+
+        const cMean = childMean !== null
+          ? `<line x1="${pL}" y1="${getY(childMean)}" x2="${W - pR}" y2="${getY(childMean)}" stroke="#b45309" stroke-width="2" stroke-dasharray="5,4" />`
+          : '';
+
+        const pts = [];
+        SUBTESTS.forEach((s, i) => {
+          const ss = parseFloat(state.norms[s.id]?.ss);
+          if (!isNaN(ss)) pts.push({ x: getX(i), y: getY(ss), val: ss });
+        });
+
+        const line = pts.length > 1
+          ? `<polyline fill="none" stroke="#1d637a" stroke-width="3" points="${pts.map(p => `${p.x},${p.y}`).join(' ')}" />`
+          : '';
+
+        const labels = SUBTESTS.map((s, i) => `
+          <text x="${getX(i)}" y="${H - pB + 16}" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">${s.code}</text>
+          <text x="${getX(i)}" y="${H - pB + 30}" text-anchor="middle" font-size="8.5" font-weight="600" fill="#475569">${s.nameAr.split(' ')[0]}</text>
+        `).join('');
+
+        const dots = pts.map(p => {
+          const col = p.val >= 42 ? '#0f766e' : p.val <= 29 ? '#be123c' : '#1d637a';
+          return `
+            <circle cx="${p.x}" cy="${p.y}" r="5.5" fill="${col}" stroke="#ffffff" stroke-width="1.5" />
+            <text x="${p.x}" y="${p.y - 9}" text-anchor="middle" font-size="10" font-weight="800" fill="${col}">${p.val}</text>
+          `;
+        }).join('');
+
+        el.innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:620px;height:auto;display:block;">
+            <rect x="${pL}" y="${getY(60)}" width="${plotW}" height="${y42 - getY(60)}" fill="#d1fae5" opacity="0.4" />
+            <rect x="${pL}" y="${y42}" width="${plotW}" height="${y30 - y42}" fill="#e0f2fe" opacity="0.45" />
+            <rect x="${pL}" y="${y30}" width="${plotW}" height="${getY(12) - y30}" fill="#ffe4e6" opacity="0.4" />
+            ${grid}${cMean}${labels}${line}${dots}
+          </svg>
+        `;
+      }
+
+      function drawChannelsSVG(aud, vis) {
+        const rec = calcGroupAvg(['AR', 'VR']);
+        const assoc = calcGroupAvg(['AA', 'VA']);
+        const expr = calcGroupAvg(['VE', 'ME']);
+        const auto = calcGroupAvg(['GC', 'VC', 'AM', 'VM', 'AC', 'SB']);
+
+        const rows = [
+          { label: 'القناة السمعية الصوتية', val: aud.ssNum, col: '#e11d48' },
+          { label: 'القناة البصرية الحركية', val: vis.ssNum, col: '#0d9488' },
+          { label: 'عملية الاستقبال (AR+VR)', val: rec.ssNum, col: '#1d637a' },
+          { label: 'عملية التداعي (AA+VA)', val: assoc.ssNum, col: '#4f46e5' },
+          { label: 'عملية التعبير (VE+ME)', val: expr.ssNum, col: '#0284c7' },
+          { label: 'المستوى التلقائي (GC-SB)', val: auto.ssNum, col: '#d97706' }
+        ];
+
+        document.getElementById('chart-channels').innerHTML = rows.map(r => {
+          const v = r.val || 0;
+          const pct = Math.min(100, Math.round((v / 55) * 100));
+          return `
+            <div style="margin-bottom:9px;">
+              <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:2px;">
+                <span>${r.label}</span>
+                <span style="color:${r.col};font-weight:800;">${r.val !== null ? r.val.toFixed(1) : '—'} / ٣٦</span>
+              </div>
+              <div style="width:100%;height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+                <div style="width:${pct}%;height:100%;background:${r.col};border-radius:999px;"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function drawDeviationSVG(childMean) {
+        const el = document.getElementById('chart-deviation');
+        if (childMean === null) {
+          el.innerHTML = '<p style="font-size:13px;color:#64748b;">لا توجد درجات كافية لرسم مخطط الانحراف.</p>';
+          return;
+        }
+        const W = 420, H = 225, midY = 112, pL = 22, pR = 16;
+        const plotW = W - pL - pR;
+        const barW = (plotW / SUBTESTS.length) * 0.62;
+        const scale = 5.5;
+
+        const yP6 = midY - 6 * scale;
+        const yM6 = midY + 6 * scale;
+
+        const bars = SUBTESTS.map((s, i) => {
+          const ss = parseFloat(state.norms[s.id]?.ss);
+          const x = pL + (i + 0.5) * (plotW / SUBTESTS.length);
+          if (isNaN(ss)) return `<text x="${x}" y="${H - 8}" text-anchor="middle" font-size="9" font-weight="800" fill="#475569">${s.code}</text>`;
+          const diff = ss - childMean;
+          const h = Math.min(84, Math.abs(diff) * scale);
+          const y = diff >= 0 ? midY - h : midY;
+          const col = diff >= 6 ? '#0f766e' : diff <= -6 ? '#be123c' : '#64748b';
+          return `
+            <rect x="${x - barW / 2}" y="${y}" width="${barW}" height="${Math.max(2, h)}" rx="3" fill="${col}" />
+            <text x="${x}" y="${diff >= 0 ? y - 4 : y + h + 10}" text-anchor="middle" font-size="8.5" font-weight="800" fill="${col}">${diff > 0 ? '+' : ''}${diff.toFixed(0)}</text>
+            <text x="${x}" y="${H - 8}" text-anchor="middle" font-size="9" font-weight="800" fill="#1e293b">${s.code}</text>
+          `;
+        }).join('');
+
+        el.innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
+            <line x1="${pL}" y1="${yP6}" x2="${W - pR}" y2="${yP6}" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="3,3" />
+            <text x="${W - pR}" y="${yP6 - 3}" text-anchor="end" font-size="8.5" font-weight="800" fill="#0f766e">+6 قوة</text>
+            <line x1="${pL}" y1="${midY}" x2="${W - pR}" y2="${midY}" stroke="#334155" stroke-width="1.5" />
+            <line x1="${pL}" y1="${yM6}" x2="${W - pR}" y2="${yM6}" stroke="#be123c" stroke-width="1.2" stroke-dasharray="3,3" />
+            <text x="${W - pR}" y="${yM6 + 10}" text-anchor="end" font-size="8.5" font-weight="800" fill="#be123c">-6 ضعف</text>
+            ${bars}
+          </svg>
+        `;
+      }
+
+      function drawModelFlowSVG(aud, vis) {
+        const el = document.getElementById('chart-model-flow');
+        const g = id => state.norms[id]?.ss || '—';
+        el.innerHTML = `
+          <svg viewBox="0 0 820 185" style="width:100%;min-width:600px;height:auto;display:block;">
+            <!-- Auditory Row -->
+            <rect x="14" y="14" width="135" height="62" rx="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5" />
+            <text x="81" y="38" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9f1239">القناة السمعية الصوتية</text>
+            <text x="81" y="58" text-anchor="middle" font-size="12" font-weight="800" fill="#be123c">المتوسط: ${aud.ssText}</text>
+
+            <line x1="149" y1="45" x2="184" y2="45" stroke="#94a3b8" stroke-width="2" />
+            <rect x="184" y="14" width="180" height="62" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+            <text x="274" y="37" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">١. الاستقبال السمعي (AR)</text>
+            <text x="274" y="57" text-anchor="middle" font-size="12" font-weight="800" fill="#1d637a">SS: ${g('AR')}</text>
+
+            <line x1="364" y1="45" x2="398" y2="45" stroke="#94a3b8" stroke-width="2" />
+            <rect x="398" y="14" width="185" height="62" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+            <text x="490" y="37" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">٢. التداعي السمعي (AA)</text>
+            <text x="490" y="57" text-anchor="middle" font-size="12" font-weight="800" fill="#1d637a">SS: ${g('AA')}</text>
+
+            <line x1="583" y1="45" x2="616" y2="45" stroke="#94a3b8" stroke-width="2" />
+            <rect x="616" y="14" width="190" height="62" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+            <text x="711" y="37" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">٣. التعبير اللغوي (VE)</text>
+            <text x="711" y="57" text-anchor="middle" font-size="12" font-weight="800" fill="#1d637a">SS: ${g('VE')}</text>
+
+            <!-- Visual Row -->
+            <rect x="14" y="102" width="135" height="62" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5" />
+            <text x="81" y="126" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">القناة البصرية الحركية</text>
+            <text x="81" y="146" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">المتوسط: ${vis.ssText}</text>
+
+            <line x1="149" y1="133" x2="184" y2="133" stroke="#94a3b8" stroke-width="2" />
+            <rect x="184" y="102" width="180" height="62" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+            <text x="274" y="125" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">١. الاستقبال البصري (VR)</text>
+            <text x="274" y="145" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">SS: ${g('VR')}</text>
+
+            <line x1="364" y1="133" x2="398" y2="133" stroke="#94a3b8" stroke-width="2" />
+            <rect x="398" y="102" width="185" height="62" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+            <text x="490" y="125" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">٢. التداعي البصري (VA)</text>
+            <text x="490" y="145" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">SS: ${g('VA')}</text>
+
+            <line x1="583" y1="133" x2="616" y2="133" stroke="#94a3b8" stroke-width="2" />
+            <rect x="616" y="102" width="190" height="62" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+            <text x="711" y="125" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">٣. التعبير اليدوي (ME)</text>
+            <text x="711" y="145" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">SS: ${g('ME')}</text>
+          </svg>
+        `;
+      }
+
+      function renderClinicalNarrative(meanSS, aud, vis) {
+        const panel = document.getElementById('rep-clinical-narrative');
+        if (meanSS === null) {
+          panel.innerHTML = '<h2>سادساً: القراءة الإكلينيكية وخطة التأهيل التخاطبي الفردية</h2><p>أدخل الدرجات أو طبّق الاختبارات لعرض التحليل الإكلينيكي وخطة التأهيل الفردية.</p>';
+          return;
+        }
+
+        const strengths = [], weaknesses = [];
+        SUBTESTS.forEach(s => {
+          const ss = parseFloat(state.norms[s.id]?.ss);
+          if (!isNaN(ss)) {
+            const diff = ss - meanSS;
+            if (diff >= 6) strengths.push(`${s.nameAr} (${s.code}: ${ss})`);
+            else if (diff <= -6) weaknesses.push(`${s.nameAr} (${s.code}: ${ss})`);
+          }
+        });
+
+        const dominantChannel = (vis.ssNum || 0) >= (aud.ssNum || 0) ? 'القناة البصرية الحركية' : 'القناة السمعية الصوتية';
+
+        panel.innerHTML = `
+          <h2>سادساً: القراءة الإكلينيكية وخطة التأهيل التخاطبي الفردية (IEP)</h2>
+          <div class="dims-grid" style="margin:8px 0;">
+            <div class="dim-box" style="border-right-color:#0f766e;">
+              <h3 style="color:#0f766e;">✅ نقاط القوة الدالة (+٦ فأكثر عن متوسط الحالة)</h3>
+              <p>${strengths.length ? strengths.join(' ، ') : 'لا توجد فروق موجبة دالة إحصائياً (+٦).'}</p>
+            </div>
+            <div class="dim-box" style="border-right-color:#be123c;">
+              <h3 style="color:#be123c;">⚠️ نقاط الضعف الدالة (-٦ فأكثر عن متوسط الحالة)</h3>
+              <p>${weaknesses.length ? weaknesses.join(' ، ') : 'لا توجد فروق سالبة دالة إحصائياً (-٦).'}</p>
+            </div>
+          </div>
+          <p>
+            <strong>التوصيات العلاجية وبناء البرنامج الفردي:</strong><br/>
+            ١. <strong>استثمار القناة السائدة كجسر علاجي:</strong> توظيف تفوق <strong>${dominantChannel}</strong> عبر البطاقات المصورة، والخرائط الذهنية، والنمذجة الإيمائية لدعم المهارات اللغوية والسمعية الأقل كفاءة.<br/>
+            ٢. <strong>تنمية الذاكرة السمعية المتتالية (AM):</strong> التدريب المتدرج على استرجاع سلاسل الأرقام والكلمات بدءاً من وحدتين إلى خمس وحدات باستخدام التجميع الإيقاعي والتكرار الذهني الصامت.<br/>
+            ٣. <strong>تعزيز الإغلاق اللغوي والوعي الصوتي (GC / AC / SB):</strong> تطبيق تدريبات إكمال الصيغ النحوية والصرفية (المفرد، المثنى، الجمع، الضمائر، حروف الجر) مع أنشطة دمج الأصوات وتخمين الكلمات الناقصة.
+          </p>
+        `;
+      }
+
+      // ==================== 8. TIMERS & TOAST ====================
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        document.getElementById('toast-text').textContent = msg;
+        t.style.display = 'flex';
+        clearTimeout(window._itpaToast);
+        window._itpaToast = setTimeout(() => { t.style.display = 'none'; }, 2500);
+      }
+
+      function startTimer(clockId, barId, sec) {
+        stopTimer(clockId);
+        let rem = sec;
+        const clk = document.getElementById(clockId);
+        const bar = barId ? document.getElementById(barId) : null;
+        if (!clk) return;
+        clk.textContent = `00:${String(rem).padStart(2, '0')}`;
+        clk.style.color = '#67e8f9';
+        if (bar) bar.style.width = '100%';
+
+        timers[clockId] = setInterval(() => {
+          rem--;
+          const c = document.getElementById(clockId);
+          const b = barId ? document.getElementById(barId) : null;
+          if (!c) return stopTimer(clockId);
+          if (rem <= 0) {
+            c.textContent = '00:00 (انتهى)';
+            c.style.color = '#fda4af';
+            if (b) b.style.width = '0%';
+            stopTimer(clockId);
+            showToast('انتهى الوقت المحدد!');
+          } else {
+            c.textContent = `00:${String(rem).padStart(2, '0')}`;
+            if (b) b.style.width = `${Math.round((rem / sec) * 100)}%`;
+          }
+        }, 1000);
+      }
+
+      function stopTimer(id) {
+        if (timers[id]) {
+          clearInterval(timers[id]);
+          delete timers[id];
+        }
+      }
+
+      function resetTimer(clockId, barId, sec) {
+        stopTimer(clockId);
+        const clk = document.getElementById(clockId);
+        const bar = barId ? document.getElementById(barId) : null;
+        if (clk) {
+          clk.textContent = `00:${String(sec).padStart(2, '0')}`;
+          clk.style.color = '#67e8f9';
+        }
+        if (bar) bar.style.width = '100%';
+      }
+
+      function startPace(subId, ms) {
+        const key = `pace_${subId}`;
+        stopTimer(key);
+        let beat = 1;
+        const out = document.getElementById(`pace-readout-${subId}`);
+        if (out) out.textContent = 'صوت / رقم (١) — انطق الآن';
+        timers[key] = setInterval(() => {
+          beat++;
+          const o = document.getElementById(`pace-readout-${subId}`);
+          if (!o) return stopTimer(key);
+          o.textContent = `صوت / رقم (${beat})`;
+        }, ms);
+      }
+
+      // ==================== 9. INITIALIZATION & EVENT BINDING ====================
+      function initApp() {
+        state = loadInitialState();
+
+        // Static Top Buttons
+        document.getElementById('btn-toggle-intro').addEventListener('click', () => {
+          state.introCollapsed = !state.introCollapsed;
+          persistState();
+          syncHeaderAndOverview();
+        });
+
+        document.getElementById('btn-load-demo').addEventListener('click', () => {
+          state = createDemoState();
+          persistState();
+          syncHeaderAndOverview();
+          switchTab('t8_report');
+          showToast('تم تحميل النموذج التجريبي الكامل');
+        });
+
+        document.getElementById('btn-open-reset').addEventListener('click', () => {
+          document.getElementById('reset-modal').style.display = 'flex';
+        });
+
+        document.getElementById('btn-cancel-reset').addEventListener('click', () => {
+          document.getElementById('reset-modal').style.display = 'none';
+        });
+
+        document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+          state = createEmptyState();
+          persistState();
+          syncHeaderAndOverview();
+          switchTab('t1_overview');
+          document.getElementById('reset-modal').style.display = 'none';
+          showToast('تم بدء حالة جديدة فارغة');
+        });
+
+        document.getElementById('btn-export-json').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `ITPA_${(state.caseInfo.code || 'case').replace(/\s+/g, '_')}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('تم حفظ وتصدير ملف الحالة');
+        });
+
+        document.getElementById('inp-import-json').addEventListener('change', e => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = ev => {
+            try {
+              const parsed = JSON.parse(ev.target.result);
+              if (parsed && parsed.caseInfo && parsed.responses) {
+                state = Object.assign(createEmptyState(), parsed);
+                persistState();
+                syncHeaderAndOverview();
+                switchTab(state.activeTab || 't1_overview');
+                showToast('تم استيراد ملف الحالة بنجاح');
+              } else {
+                showToast('صيغة الملف غير صالحة');
+              }
+            } catch (err) {
+              showToast('تعذر قراءة الملف');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        document.getElementById('btn-print-a4').addEventListener('click', () => {
+          switchTab('t8_report');
+          setTimeout(() => window.print(), 160);
+        });
+
+        // Main Tabs
+        document.getElementById('tabs-bar').addEventListener('click', e => {
+          const btn = e.target.closest('[data-tab]');
+          if (btn) switchTab(btn.dataset.tab);
+        });
+
+        // Case Form Inputs
+        ['inp-code', 'inp-dob', 'inp-dot', 'inp-referral', 'inp-examiner', 'inp-bracket'].forEach(id => {
+          document.getElementById(id).addEventListener('input', () => {
+            state.caseInfo.code = document.getElementById('inp-code').value;
+            state.caseInfo.dob = document.getElementById('inp-dob').value;
+            state.caseInfo.dot = document.getElementById('inp-dot').value;
+            state.caseInfo.referral = document.getElementById('inp-referral').value;
+            state.caseInfo.examiner = document.getElementById('inp-examiner').value;
+            state.caseInfo.bracket = document.getElementById('inp-bracket').value;
+            persistState();
+            syncHeaderAndOverview();
+          });
+        });
+
+        // Delegated Clicks across Document
+        document.addEventListener('click', e => {
+          const gotoBtn = e.target.closest('[data-goto-tab]');
+          if (gotoBtn) {
+            switchTab(gotoBtn.dataset.gotoTab);
+            return;
+          }
+
+          const openSub = e.target.closest('[data-open-sub]');
+          if (openSub) {
+            const subId = openSub.dataset.openSub;
+            const sub = SUBTESTS.find(s => s.id === subId);
+            if (sub) {
+              state.activeSubtest = subId;
+              switchTab(sub.tab);
+            }
+            return;
+          }
+
+          const swSub = e.target.closest('[data-switch-sub]');
+          if (swSub) {
+            state.activeSubtest = swSub.dataset.switchSub;
+            persistState();
+            renderSubtestSwitcher(state.activeTab);
+            renderSubtestBody();
+            return;
+          }
+
+          const clrSub = e.target.closest('[data-clear-sub]');
+          if (clrSub) {
+            const id = clrSub.dataset.clearSub;
+            if (id === 'VE') state.responses.VE = { 0: { text: '', checks: {} }, 1: { text: '', checks: {} }, 2: { text: '', checks: {} }, 3: { text: '', checks: {} } };
+            else if (id === 'VC') state.responses.VC = { 1: 0, 2: 0, 3: 0, 4: 0 };
+            else {
+              state.responses[id] = {};
+              if (state.responses[`${id}_choice`]) delete state.responses[`${id}_choice`];
+            }
+            state.norms[id] = { ageY: '', ageM: '', ss: '' };
+            persistState();
+            syncHeaderAndOverview();
+            renderSubtestSwitcher(state.activeTab);
+            renderSubtestBody();
+            showToast('تم تصفير درجات الاختبار');
+            return;
+          }
+
+          const itemSc = e.target.closest('[data-item-score]');
+          if (itemSc) {
+            const [subId, nStr, val] = itemSc.dataset.itemScore.split(':');
+            const n = parseInt(nStr, 10);
+            if (!state.responses[subId]) state.responses[subId] = {};
+            if (state.responses[subId][n] === val) delete state.responses[subId][n];
+            else state.responses[subId][n] = val;
+            updateNormAuto(subId);
+            persistState();
+            syncHeaderAndOverview();
+            renderSubtestSwitcher(state.activeTab);
+            renderSubtestBody();
+            return;
+          }
+
+          const ch4 = e.target.closest('[data-choice4]');
+          if (ch4) {
+            const [subId, nStr, cStr, kStr] = ch4.dataset.choice4.split(':');
+            const n = parseInt(nStr, 10), c = parseInt(cStr, 10), k = parseInt(kStr, 10);
+            const ck = `${subId}_choice`;
+            if (!state.responses[ck]) state.responses[ck] = {};
+            if (!state.responses[subId]) state.responses[subId] = {};
+            if (state.responses[ck][n] === c) {
+              delete state.responses[ck][n];
+              delete state.responses[subId][n];
+            } else {
+              state.responses[ck][n] = c;
+              state.responses[subId][n] = c === k ? 'correct' : 'wrong';
+            }
+            updateNormAuto(subId);
+            persistState();
+            syncHeaderAndOverview();
+            renderSubtestSwitcher(state.activeTab);
+            renderSubtestBody();
+            return;
+          }
+
+          const veTog = e.target.closest('[data-ve-toggle]');
+          if (veTog) {
+            const [oStr, cStr] = veTog.dataset.veToggle.split(':');
+            const o = parseInt(oStr, 10), c = parseInt(cStr, 10);
+            if (!state.responses.VE[o]) state.responses.VE[o] = { text: '', checks: {} };
+            state.responses.VE[o].checks[c] = !state.responses.VE[o].checks[c];
+            updateNormAuto('VE');
+            persistState();
+            syncHeaderAndOverview();
+            renderSubtestSwitcher(state.activeTab);
+            renderSubtestBody();
+            return;
+          }
+
+          const meTog = e.target.closest('[data-me-toggle]');
+          if (meTog) {
+            const k = meTog.dataset.meToggle;
+            if (!state.responses.ME) state.responses.ME = {};
+            state.responses.ME[k] = !state.responses.ME[k];
+            if (!state.responses.ME[k]) delete state.responses.ME[k];
+            updateNormAuto('ME');
+            persistState();
+            syncHeaderAndOverview();
+            renderSubtestSwitcher(state.activeTab);
+            renderSubtestBody();
+            return;
+          }
+
+          const vcStep = e.target.closest('[data-vc-step]');
+          if (vcStep) {
+            const [sStr, deltaStr] = vcStep.dataset.vcStep.split(':');
+            const s = parseInt(sStr, 10), delta = parseInt(deltaStr, 10);
+            if (!state.responses.VC) state.responses.VC = { 1: 0, 2: 0, 3: 0, 4: 0 };
+            const cur = parseInt(state.responses.VC[s], 10) || 0;
+            state.responses.VC[s] = Math.min(15, Math.max(0, cur + delta));
+            updateNormAuto('VC');
+            persistState();
+            syncHeaderAndOverview();
+            renderSubtestSwitcher(state.activeTab);
+            renderSubtestBody();
+            return;
+          }
+
+          const tr2 = e.target.closest('[data-trial2]');
+          if (tr2) {
+            const [subId, nStr, val] = tr2.dataset.trial2.split(':');
+            const n = parseInt(nStr, 10);
+            if (!state.responses[subId]) state.responses[subId] = {};
+            if (state.responses[subId][n] === val) delete state.responses[subId][n];
+            else state.responses[subId][n] = val;
+            updateNormAuto(subId);
+            persistState();
+            syncHeaderAndOverview();
+            renderSubtestSwitcher(state.activeTab);
+            renderSubtestBody();
+            return;
+          }
+
+          const tStart = e.target.closest('[data-timer-start]');
+          if (tStart) {
+            startTimer(tStart.dataset.timerStart, tStart.dataset.bar || '', parseInt(tStart.dataset.sec, 10));
+            return;
+          }
+
+          const tReset = e.target.closest('[data-timer-reset]');
+          if (tReset) {
+            resetTimer(tReset.dataset.timerReset, tReset.dataset.bar || '', parseInt(tReset.dataset.sec, 10));
+            return;
+          }
+
+          const pStart = e.target.closest('[data-pace-start]');
+          if (pStart) {
+            startPace(pStart.dataset.paceStart, parseInt(pStart.dataset.ms, 10));
+            return;
+          }
+
+          const pStop = e.target.closest('[data-pace-stop]');
+          if (pStop) {
+            const id = pStop.dataset.paceStop;
+            stopTimer(`pace_${id}`);
+            const o = document.getElementById(`pace-readout-${id}`);
+            if (o) o.textContent = 'تم الإيقاف';
+          }
+        });
+
+        // Delegated Inputs (VE text, Report Norms, Clinical Notes)
+        document.addEventListener('input', e => {
+          if (e.target.dataset.veText !== undefined) {
+            const idx = parseInt(e.target.dataset.veText, 10);
+            if (!state.responses.VE[idx]) state.responses.VE[idx] = { text: '', checks: {} };
+            state.responses.VE[idx].text = e.target.value;
+            persistState();
+            syncHeaderAndOverview();
+            return;
+          }
+          if (e.target.dataset.norm) {
+            const [subId, field] = e.target.dataset.norm.split(':');
+            if (!state.norms[subId]) state.norms[subId] = { ageY: '', ageM: '', ss: '' };
+            state.norms[subId][field] = e.target.value;
+            persistState();
+            renderReport(false);
+            return;
+          }
+          if (e.target.id === 'inp-notes') {
+            state.notes = e.target.value;
+            persistState();
+          }
+        });
+
+        // Initial Render
+        syncHeaderAndOverview();
+        switchTab(state.activeTab || 't1_overview');
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
